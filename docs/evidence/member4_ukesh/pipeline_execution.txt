@@ -1,0 +1,7 @@
+=== MetroMart Day 07 (Members 1-4) Run: m1to4_20261228T090930Z_5598ae ===
+[AWS Check] mode=local_simulation authenticated=False
+[Member 1] Security audit status=PASS zones=['raw', 'quarantine', 'curated', 'metadata', 'checkpoints', 'analytics']
+[Member 2] Generated synthetic dataset: {'orders_batch.csv': 22000, 'payments_batch.csv': 20778, 'inventory_events.csv': 6027, 'delivery_events.csv': 18752, 'customer_master.csv': 2502, 'stream_events.json': 6000}
+[Member 2] Batch landed=5 dup=0 quarantined=0 | Stream accepted=5903 dup=90 quarantined=7 late=293
+[Member 3] ETL input=76059 accepted=75094 rejected=189 duplicates=776 reconciled=True
+[Member 4] Catalog tables=6/6 | Queries=7 | Orders=21,274 | NetSales=INR 345,748,998.49 | EmailExposed=False

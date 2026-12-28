@@ -1,0 +1,29 @@
+============================= test session starts =============================
+platform win32 -- Python 3.13.5, pytest-9.1.1, pluggy-1.6.0 -- C:\Users\ukesh\AppData\Local\Programs\Python\Python313\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\ukesh\Documents\MetroMart-AWS-Cloud-Data-Engineering-DAY-07
+configfile: pytest.ini
+plugins: anyio-4.10.0, cov-7.1.0
+collecting ... collected 19 items
+
+tests/test_integration_m1_to_m4.py::test_members_1_to_4_end_to_end_and_replay_idempotency PASSED [  5%]
+tests/test_member1_storage_security.py::test_zone_layout_created PASSED  [ 10%]
+tests/test_member1_storage_security.py::test_raw_zone_immutability_and_manifest PASSED [ 15%]
+tests/test_member1_storage_security.py::test_versioning_archives_non_raw_overwrites PASSED [ 21%]
+tests/test_member1_storage_security.py::test_analytics_role_denied_write_to_raw_and_read_raw PASSED [ 26%]
+tests/test_member1_storage_security.py::test_iam_simulator_transport_and_encryption_denies PASSED [ 31%]
+tests/test_member1_storage_security.py::test_security_audit_passes PASSED [ 36%]
+tests/test_member2_ingestion.py::test_batch_ingestion_lands_all_five_sources_and_skips_exact_replay PASSED [ 42%]
+tests/test_member2_ingestion.py::test_batch_ingestion_quarantines_schema_drift PASSED [ 47%]
+tests/test_member2_ingestion.py::test_stream_ingestion_quarantines_bad_json_and_deduplicates_events PASSED [ 52%]
+tests/test_member3_etl_quality.py::test_timestamp_parsing_and_email_masking PASSED [ 57%]
+tests/test_member3_etl_quality.py::test_etl_reconciles_counts_masks_pii_and_writes_parquet PASSED [ 63%]
+tests/test_member3_etl_quality.py::test_deterministic_duplicate_winner_latest_timestamp_wins PASSED [ 68%]
+tests/test_member4_analytics_catalog.py::test_catalog_queries_monitoring_and_dashboard PASSED [ 73%]
+tests/test_member4_interactive_dashboard.py::InteractiveDashboardTests::test_complete_run_and_allowlist PASSED [ 78%]
+tests/test_member4_interactive_dashboard.py::InteractiveDashboardTests::test_empty_quality PASSED [ 84%]
+tests/test_member4_interactive_dashboard.py::InteractiveDashboardTests::test_filter_and_exact_money PASSED [ 89%]
+tests/test_member4_interactive_dashboard.py::InteractiveDashboardTests::test_invalid_date_range PASSED [ 94%]
+tests/test_member4_interactive_dashboard.py::InteractiveDashboardTests::test_weighted_quality_rate PASSED [100%]
+
+============================= 19 passed in 16.84s =============================

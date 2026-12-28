@@ -1,0 +1,20 @@
+collected 14 items
+tests/test_integration_m1_to_m4.py::test_members_1_to_4_end_to_end_and_replay_idempotency PASSED [ 7%]
+tests/test_member1_storage_security.py::test_zone_layout_created PASSED [ 14%]
+tests/test_member1_storage_security.py::test_raw_zone_immutability_and_manifest PASSED [ 21%]
+tests/test_member1_storage_security.py::test_versioning_archives_non_raw_overwrites PASSED [ 28%]
+tests/test_member1_storage_security.py::test_analytics_role_denied_write_to_raw_and_read_raw PASSED [ 35%]
+tests/test_member1_storage_security.py::test_iam_simulator_transport_and_encryption_denies PASSED [ 42%]
+tests/test_member1_storage_security.py::test_security_audit_passes PASSED [ 50%]
+tests/test_member2_ingestion.py::test_batch_ingestion_lands_all_five_sources_and_skips_exact_replay PASSED [ 57%]
+tests/test_member2_ingestion.py::test_batch_ingestion_quarantines_schema_drift PASSED [ 64%]
+tests/test_member2_ingestion.py::test_stream_ingestion_quarantines_bad_json_and_deduplicates_events PASSED [ 71%]
+tests/test_member3_etl_quality.py::test_timestamp_parsing_and_email_masking PASSED [ 78%]
+tests/test_member3_etl_quality.py::test_etl_reconciles_counts_masks_pii_and_writes_parquet PASSED [ 85%]
+tests/test_member3_etl_quality.py::test_deterministic_duplicate_winner_latest_timestamp_wins PASSED [ 92%]
+tests/test_member4_analytics_catalog.py::test_catalog_queries_monitoring_and_dashboard PASSED [100%]
+14 passed in 18.22s
+
+Additional dashboard test run (separate execution):
+5 passed in 0.20s
+Combined: 19 passed across two test invocations.

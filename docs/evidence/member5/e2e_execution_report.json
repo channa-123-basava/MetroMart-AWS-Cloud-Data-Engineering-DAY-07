@@ -1,10 +1,10 @@
 {
-  "run_id": "mm_20261228T084704Z_397415",
-  "start_time": "2026-12-28T08:47:04.716484+00:00",
-  "end_time": "2026-12-28T08:47:22.553177+00:00",
+  "run_id": "mm_20261228T085917Z_cecfe7",
+  "start_time": "2026-12-28T08:59:17.327092+00:00",
+  "end_time": "2026-12-28T08:59:42.634644+00:00",
   "overall_status": "SUCCEEDED",
   "is_resumed": false,
-  "runtime_seconds": 17.8363,
+  "runtime_seconds": 25.3075,
   "input_count": 76059,
   "accepted_count": 75094,
   "rejected_count": 189,
@@ -17,9 +17,9 @@
       "stage_name": "preflight_validation",
       "status": "SUCCEEDED",
       "attempts": 1,
-      "start_time": "2026-12-28T08:47:04.720335+00:00",
-      "end_time": "2026-12-28T08:47:13.680247+00:00",
-      "runtime_seconds": 8.9598,
+      "start_time": "2026-12-28T08:59:17.332099+00:00",
+      "end_time": "2026-12-28T08:59:26.328091+00:00",
+      "runtime_seconds": 8.9964,
       "error_category": null,
       "error_message": null
     },
@@ -27,9 +27,9 @@
       "stage_name": "batch_ingestion",
       "status": "SUCCEEDED",
       "attempts": 1,
-      "start_time": "2026-12-28T08:47:13.689719+00:00",
-      "end_time": "2026-12-28T08:47:14.057800+00:00",
-      "runtime_seconds": 0.3679,
+      "start_time": "2026-12-28T08:59:26.336091+00:00",
+      "end_time": "2026-12-28T08:59:26.857150+00:00",
+      "runtime_seconds": 0.5213,
       "error_category": null,
       "error_message": null
     },
@@ -37,9 +37,9 @@
       "stage_name": "stream_ingestion",
       "status": "SUCCEEDED",
       "attempts": 1,
-      "start_time": "2026-12-28T08:47:14.063065+00:00",
-      "end_time": "2026-12-28T08:47:14.456114+00:00",
-      "runtime_seconds": 0.3933,
+      "start_time": "2026-12-28T08:59:26.867151+00:00",
+      "end_time": "2026-12-28T08:59:27.553839+00:00",
+      "runtime_seconds": 0.6873,
       "error_category": null,
       "error_message": null
     },
@@ -47,9 +47,9 @@
       "stage_name": "verify_raw_s3",
       "status": "SUCCEEDED",
       "attempts": 1,
-      "start_time": "2026-12-28T08:47:14.462767+00:00",
-      "end_time": "2026-12-28T08:47:14.469196+00:00",
-      "runtime_seconds": 0.0066,
+      "start_time": "2026-12-28T08:59:27.565836+00:00",
+      "end_time": "2026-12-28T08:59:27.577197+00:00",
+      "runtime_seconds": 0.0112,
       "error_category": null,
       "error_message": null
     },
@@ -57,9 +57,9 @@
       "stage_name": "etl_transform",
       "status": "SUCCEEDED",
       "attempts": 1,
-      "start_time": "2026-12-28T08:47:14.475471+00:00",
-      "end_time": "2026-12-28T08:47:18.490810+00:00",
-      "runtime_seconds": 4.015,
+      "start_time": "2026-12-28T08:59:27.594159+00:00",
+      "end_time": "2026-12-28T08:59:37.615842+00:00",
+      "runtime_seconds": 10.0218,
       "error_category": null,
       "error_message": null
     },
@@ -67,9 +67,9 @@
       "stage_name": "data_quality_gate",
       "status": "SUCCEEDED",
       "attempts": 1,
-      "start_time": "2026-12-28T08:47:18.497808+00:00",
-      "end_time": "2026-12-28T08:47:21.284726+00:00",
-      "runtime_seconds": 2.7868,
+      "start_time": "2026-12-28T08:59:37.622417+00:00",
+      "end_time": "2026-12-28T08:59:40.689882+00:00",
+      "runtime_seconds": 3.0675,
       "error_category": null,
       "error_message": null
     },
@@ -77,9 +77,9 @@
       "stage_name": "glue_catalog",
       "status": "SUCCEEDED",
       "attempts": 1,
-      "start_time": "2026-12-28T08:47:21.290725+00:00",
-      "end_time": "2026-12-28T08:47:21.364386+00:00",
-      "runtime_seconds": 0.0729,
+      "start_time": "2026-12-28T08:59:40.697865+00:00",
+      "end_time": "2026-12-28T08:59:40.786917+00:00",
+      "runtime_seconds": 0.0891,
       "error_category": null,
       "error_message": null
     },
@@ -87,9 +87,9 @@
       "stage_name": "athena_queries",
       "status": "SUCCEEDED",
       "attempts": 1,
-      "start_time": "2026-12-28T08:47:21.370408+00:00",
-      "end_time": "2026-12-28T08:47:21.846069+00:00",
-      "runtime_seconds": 0.4756,
+      "start_time": "2026-12-28T08:59:40.795997+00:00",
+      "end_time": "2026-12-28T08:59:41.492610+00:00",
+      "runtime_seconds": 0.6965,
       "error_category": null,
       "error_message": null
     },
@@ -97,9 +97,9 @@
       "stage_name": "analytics_validation",
       "status": "SUCCEEDED",
       "attempts": 1,
-      "start_time": "2026-12-28T08:47:21.854216+00:00",
-      "end_time": "2026-12-28T08:47:21.854216+00:00",
-      "runtime_seconds": 0.0003,
+      "start_time": "2026-12-28T08:59:41.505611+00:00",
+      "end_time": "2026-12-28T08:59:41.505611+00:00",
+      "runtime_seconds": 0.0005,
       "error_category": null,
       "error_message": null
     },
@@ -107,9 +107,9 @@
       "stage_name": "record_metrics",
       "status": "SUCCEEDED",
       "attempts": 1,
-      "start_time": "2026-12-28T08:47:21.862564+00:00",
-      "end_time": "2026-12-28T08:47:21.864206+00:00",
-      "runtime_seconds": 0.0019,
+      "start_time": "2026-12-28T08:59:41.512036+00:00",
+      "end_time": "2026-12-28T08:59:41.515564+00:00",
+      "runtime_seconds": 0.0025,
       "error_category": null,
       "error_message": null
     },
@@ -117,9 +117,9 @@
       "stage_name": "final_report",
       "status": "SUCCEEDED",
       "attempts": 1,
-      "start_time": "2026-12-28T08:47:21.871800+00:00",
-      "end_time": "2026-12-28T08:47:22.545726+00:00",
-      "runtime_seconds": 0.675,
+      "start_time": "2026-12-28T08:59:41.521645+00:00",
+      "end_time": "2026-12-28T08:59:42.626647+00:00",
+      "runtime_seconds": 1.1055,
       "error_category": null,
       "error_message": null
     }
@@ -147,20 +147,20 @@
     },
     "cost_optimization": {
       "raw_orders_csv_bytes": 1879846,
-      "curated_orders_parquet_bytes": 1654994,
-      "single_day_partition_parquet_bytes": 79470,
+      "curated_orders_parquet_bytes": 1655041,
+      "single_day_partition_parquet_bytes": 79506,
       "parquet_file_count": 27,
       "all_raw_zone_bytes": 6422570,
-      "all_curated_parquet_bytes": 4917878,
+      "all_curated_parquet_bytes": 4917832,
       "compression_scan_reduction_pct": 11.96,
       "partition_pruned_scan_reduction_pct": 95.77,
       "est_cost_per_1000_queries_raw_csv_usd": 0.008549,
-      "est_cost_per_1000_queries_parquet_pruned_usd": 0.000361
+      "est_cost_per_1000_queries_parquet_pruned_usd": 0.000362
     },
     "cloudwatch_any_alarm_firing": false,
     "pre_analytics_gate": {
       "gate": "pre_analytics_data_quality_gate",
-      "run_id": "mm_20261228T084704Z_397415",
+      "run_id": "mm_20261228T085917Z_cecfe7",
       "passed": true,
       "checks": {
         "curated_outputs_exist": {
@@ -201,7 +201,7 @@
         },
         "rejection_report_exists": {
           "passed": true,
-          "report_path": "C:\\Users\\khamu\\OneDrive\\Desktop\\MetroMart-AWS-Cloud-Data-Engineering-DAY-07\\data_lake\\metadata\\quality_reports\\mm_20261228T084704Z_397415_dq_report.json"
+          "report_path": "C:\\Users\\khamu\\OneDrive\\Desktop\\MetroMart-AWS-Cloud-Data-Engineering-DAY-07\\data_lake\\metadata\\quality_reports\\mm_20261228T085917Z_cecfe7_dq_report.json"
         },
         "record_counts_reconcile": {
           "passed": true,
@@ -223,7 +223,7 @@
     },
     "post_analytics_gate": {
       "gate": "post_analytics_validation_gate",
-      "run_id": "mm_20261228T084704Z_397415",
+      "run_id": "mm_20261228T085917Z_cecfe7",
       "passed": true,
       "checks": {
         "glue_tables_available": {

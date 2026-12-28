@@ -1,7 +1,7 @@
 {
-  "run_id": "mm_20261228T084704Z_397415",
+  "run_id": "mm_20261228T085917Z_cecfe7",
   "overall_status": "SUCCEEDED",
-  "runtime_seconds": 17.8363,
+  "runtime_seconds": 25.3075,
   "input_count": 76059,
   "accepted_count": 75094,
   "rejected_count": 189,
@@ -20,15 +20,15 @@
   },
   "cost_optimization": {
     "raw_orders_csv_bytes": 1879846,
-    "curated_orders_parquet_bytes": 1654994,
-    "single_day_partition_parquet_bytes": 79470,
+    "curated_orders_parquet_bytes": 1655041,
+    "single_day_partition_parquet_bytes": 79506,
     "parquet_file_count": 27,
     "all_raw_zone_bytes": 6422570,
-    "all_curated_parquet_bytes": 4917878,
+    "all_curated_parquet_bytes": 4917832,
     "compression_scan_reduction_pct": 11.96,
     "partition_pruned_scan_reduction_pct": 95.77,
     "est_cost_per_1000_queries_raw_csv_usd": 0.008549,
-    "est_cost_per_1000_queries_parquet_pruned_usd": 0.000361
+    "est_cost_per_1000_queries_parquet_pruned_usd": 0.000362
   },
   "cloudwatch_any_alarm_firing": false,
   "stage_count": 11

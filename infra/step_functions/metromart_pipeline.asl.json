@@ -1,0 +1,308 @@
+{
+  "Comment": "MetroMart Day 07 End-to-End Serverless Data Lake Pipeline (AWS Step Functions Standard Workflow)",
+  "StartAt": "GenerateRunId",
+  "States": {
+    "GenerateRunId": {
+      "Type": "Task",
+      "Resource": "arn:aws:states:::lambda:invoke",
+      "Parameters": {
+        "FunctionName": "metromart-generate-run-id",
+        "Payload.$": "$"
+      },
+      "ResultPath": "$.run_context",
+      "Retry": [
+        {
+          "ErrorEquals": ["States.TaskFailed", "Lambda.ServiceException", "Lambda.TooManyRequestsException"],
+          "IntervalSeconds": 2,
+          "MaxAttempts": 2,
+          "BackoffRate": 2.0
+        }
+      ],
+      "Catch": [
+        {
+          "ErrorEquals": ["States.ALL"],
+          "ResultPath": "$.error",
+          "Next": "ClassifyAndHandleFailure"
+        }
+      ],
+      "Next": "PreflightValidation"
+    },
+    "PreflightValidation": {
+      "Type": "Task",
+      "Resource": "arn:aws:states:::lambda:invoke",
+      "Parameters": {
+        "FunctionName": "metromart-preflight-validation",
+        "Payload.$": "$"
+      },
+      "ResultPath": "$.preflight",
+      "Retry": [
+        {
+          "ErrorEquals": ["TransientError", "Lambda.ServiceException", "Lambda.TooManyRequestsException"],
+          "IntervalSeconds": 5,
+          "MaxAttempts": 2,
+          "BackoffRate": 2.0
+        }
+      ],
+      "Catch": [
+        {
+          "ErrorEquals": ["States.ALL"],
+          "ResultPath": "$.error",
+          "Next": "ClassifyAndHandleFailure"
+        }
+      ],
+      "Next": "BatchIngestion"
+    },
+    "BatchIngestion": {
+      "Type": "Task",
+      "Resource": "arn:aws:states:::lambda:invoke",
+      "Parameters": {
+        "FunctionName": "metromart-member2-batch-ingestion",
+        "Payload.$": "$"
+      },
+      "ResultPath": "$.batch_ingestion",
+      "Retry": [
+        {
+          "ErrorEquals": ["TransientError", "S3ServiceException", "Lambda.TooManyRequestsException"],
+          "IntervalSeconds": 5,
+          "MaxAttempts": 2,
+          "BackoffRate": 2.0
+        }
+      ],
+      "Catch": [
+        {
+          "ErrorEquals": ["States.ALL"],
+          "ResultPath": "$.error",
+          "Next": "ClassifyAndHandleFailure"
+        }
+      ],
+      "Next": "StreamIngestion"
+    },
+    "StreamIngestion": {
+      "Type": "Task",
+      "Resource": "arn:aws:states:::lambda:invoke",
+      "Parameters": {
+        "FunctionName": "metromart-member2-stream-ingestion",
+        "Payload.$": "$"
+      },
+      "ResultPath": "$.stream_ingestion",
+      "Retry": [
+        {
+          "ErrorEquals": ["TransientError", "KinesisException", "Lambda.TooManyRequestsException"],
+          "IntervalSeconds": 5,
+          "MaxAttempts": 2,
+          "BackoffRate": 2.0
+        }
+      ],
+      "Catch": [
+        {
+          "ErrorEquals": ["States.ALL"],
+          "ResultPath": "$.error",
+          "Next": "ClassifyAndHandleFailure"
+        }
+      ],
+      "Next": "VerifyRawS3Data"
+    },
+    "VerifyRawS3Data": {
+      "Type": "Task",
+      "Resource": "arn:aws:states:::lambda:invoke",
+      "Parameters": {
+        "FunctionName": "metromart-verify-raw-s3",
+        "Payload.$": "$"
+      },
+      "ResultPath": "$.raw_verification",
+      "Catch": [
+        {
+          "ErrorEquals": ["States.ALL"],
+          "ResultPath": "$.error",
+          "Next": "ClassifyAndHandleFailure"
+        }
+      ],
+      "Next": "GluePySparkTransform"
+    },
+    "GluePySparkTransform": {
+      "Type": "Task",
+      "Resource": "arn:aws:states:::glue:startJobRun.sync",
+      "Parameters": {
+        "JobName": "metromart-day07-etl-job",
+        "Arguments": {
+          "--run-id.$": "$.run_context.Payload.run_id",
+          "--raw-bucket": "s3://metromart-datalake-dev-ap-south-1/raw",
+          "--curated-bucket": "s3://metromart-datalake-dev-ap-south-1/curated",
+          "--quarantine-bucket": "s3://metromart-datalake-dev-ap-south-1/quarantine"
+        }
+      },
+      "ResultPath": "$.etl",
+      "Retry": [
+        {
+          "ErrorEquals": ["Glue.ConcurrentRunsExceededException", "Glue.InternalServiceException"],
+          "IntervalSeconds": 15,
+          "MaxAttempts": 2,
+          "BackoffRate": 2.0
+        }
+      ],
+      "Catch": [
+        {
+          "ErrorEquals": ["States.ALL"],
+          "ResultPath": "$.error",
+          "Next": "ClassifyAndHandleFailure"
+        }
+      ],
+      "Next": "DataQualityGate"
+    },
+    "DataQualityGate": {
+      "Type": "Task",
+      "Resource": "arn:aws:states:::lambda:invoke",
+      "Parameters": {
+        "FunctionName": "metromart-data-quality-gate",
+        "Payload.$": "$"
+      },
+      "ResultPath": "$.quality_gate",
+      "Catch": [
+        {
+          "ErrorEquals": ["States.ALL"],
+          "ResultPath": "$.error",
+          "Next": "ClassifyAndHandleFailure"
+        }
+      ],
+      "Next": "EvaluateQualityGate"
+    },
+    "EvaluateQualityGate": {
+      "Type": "Choice",
+      "Choices": [
+        {
+          "Variable": "$.quality_gate.Payload.passed",
+          "BooleanEquals": true,
+          "Next": "UpdateGlueCatalog"
+        }
+      ],
+      "Default": "QualityGateFailed"
+    },
+    "QualityGateFailed": {
+      "Type": "Fail",
+      "Error": "DataQualityGateFailure",
+      "Cause": "Pre-analytics data quality gate failed; curated datasets blocked from analytics."
+    },
+    "UpdateGlueCatalog": {
+      "Type": "Task",
+      "Resource": "arn:aws:states:::lambda:invoke",
+      "Parameters": {
+        "FunctionName": "metromart-member4-glue-catalog",
+        "Payload.$": "$"
+      },
+      "ResultPath": "$.glue_catalog",
+      "Retry": [
+        {
+          "ErrorEquals": ["Glue.InternalServiceException", "TransientError"],
+          "IntervalSeconds": 5,
+          "MaxAttempts": 2,
+          "BackoffRate": 2.0
+        }
+      ],
+      "Catch": [
+        {
+          "ErrorEquals": ["States.ALL"],
+          "ResultPath": "$.error",
+          "Next": "ClassifyAndHandleFailure"
+        }
+      ],
+      "Next": "RunAthenaQueries"
+    },
+    "RunAthenaQueries": {
+      "Type": "Task",
+      "Resource": "arn:aws:states:::lambda:invoke",
+      "Parameters": {
+        "FunctionName": "metromart-member4-athena-queries",
+        "Payload.$": "$"
+      },
+      "ResultPath": "$.athena",
+      "Retry": [
+        {
+          "ErrorEquals": ["Athena.TooManyRequestsException", "TransientError"],
+          "IntervalSeconds": 5,
+          "MaxAttempts": 2,
+          "BackoffRate": 2.0
+        }
+      ],
+      "Catch": [
+        {
+          "ErrorEquals": ["States.ALL"],
+          "ResultPath": "$.error",
+          "Next": "ClassifyAndHandleFailure"
+        }
+      ],
+      "Next": "AnalyticsValidation"
+    },
+    "AnalyticsValidation": {
+      "Type": "Task",
+      "Resource": "arn:aws:states:::lambda:invoke",
+      "Parameters": {
+        "FunctionName": "metromart-analytics-validation",
+        "Payload.$": "$"
+      },
+      "ResultPath": "$.analytics_validation",
+      "Catch": [
+        {
+          "ErrorEquals": ["States.ALL"],
+          "ResultPath": "$.error",
+          "Next": "ClassifyAndHandleFailure"
+        }
+      ],
+      "Next": "RecordCloudWatchMetrics"
+    },
+    "RecordCloudWatchMetrics": {
+      "Type": "Task",
+      "Resource": "arn:aws:states:::lambda:invoke",
+      "Parameters": {
+        "FunctionName": "metromart-record-metrics",
+        "Payload.$": "$"
+      },
+      "ResultPath": "$.metrics",
+      "Catch": [
+        {
+          "ErrorEquals": ["States.ALL"],
+          "ResultPath": "$.error",
+          "Next": "ClassifyAndHandleFailure"
+        }
+      ],
+      "Next": "GenerateFinalReport"
+    },
+    "GenerateFinalReport": {
+      "Type": "Task",
+      "Resource": "arn:aws:states:::lambda:invoke",
+      "Parameters": {
+        "FunctionName": "metromart-final-report",
+        "Payload.$": "$"
+      },
+      "ResultPath": "$.final_report",
+      "Next": "PipelineSucceeded"
+    },
+    "PipelineSucceeded": {
+      "Type": "Succeed"
+    },
+    "ClassifyAndHandleFailure": {
+      "Type": "Task",
+      "Resource": "arn:aws:states:::lambda:invoke",
+      "Parameters": {
+        "FunctionName": "metromart-failure-classifier",
+        "Payload.$": "$"
+      },
+      "ResultPath": "$.failure_info",
+      "Next": "NotifyOpsFailure"
+    },
+    "NotifyOpsFailure": {
+      "Type": "Task",
+      "Resource": "arn:aws:states:::sns:publish",
+      "Parameters": {
+        "TopicArn": "arn:aws:sns:ap-south-1:ACCOUNT_ID_PLACEHOLDER:metromart-pipeline-alerts",
+        "Subject": "MetroMart Day 07 Pipeline Failure",
+        "Message.$": "States.JsonToString($.failure_info.Payload)"
+      },
+      "Next": "PipelineFailed"
+    },
+    "PipelineFailed": {
+      "Type": "Fail",
+      "Error": "PipelineStageFailure",
+      "Cause": "Stage failed after retries; raw data preserved for safe resume."
+    }
+  }
+}

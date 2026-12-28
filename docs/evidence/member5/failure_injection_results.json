@@ -1,0 +1,171 @@
+{
+  "executed_at": "2026-12-28T08:51:26.575274+00:00",
+  "total_tests": 6,
+  "passed_tests": 6,
+  "failed_tests": 0,
+  "all_passed": true,
+  "results": [
+    {
+      "test_id": "FI-01",
+      "name": "Duplicate Delivery",
+      "passed": true,
+      "evidence": {
+        "run1_status": "SUCCEEDED",
+        "run2_status": "SUCCEEDED",
+        "run2_batch_duplicate_files": 5,
+        "run2_stream_accepted": 0,
+        "run1_unique_orders": 283,
+        "run2_unique_orders": 283,
+        "run1_net_sales": 4581678.33,
+        "run2_net_sales": 4581678.33,
+        "run1_stream_events": 133,
+        "run2_stream_events": 133
+      }
+    },
+    {
+      "test_id": "FI-02",
+      "name": "Late-Arriving Event",
+      "passed": true,
+      "evidence": {
+        "watermark_before": "2026-12-27T23:39:53+00:00",
+        "watermark_after": "2026-12-27T23:39:53+00:00",
+        "watermark_preserved_no_regression": true,
+        "late_events_detected": 2,
+        "backfill_within_lookback": 1,
+        "beyond_lookback": 1,
+        "affected_historical_partitions": [
+          "event_date=2026-12-15",
+          "event_date=2026-12-24"
+        ]
+      }
+    },
+    {
+      "test_id": "FI-03",
+      "name": "Schema Drift & Evolution",
+      "passed": true,
+      "evidence": {
+        "breaking_drift_status": "QUARANTINED_SCHEMA_DRIFT",
+        "breaking_missing_required": [
+          "unit_price"
+        ],
+        "breaking_unexpected_columns": [
+          "price_amt"
+        ],
+        "quarantined_file_count": 1,
+        "additive_column_status": "BACKWARD_COMPATIBLE_ADDITION",
+        "additive_optional_columns": [
+          "promo_code"
+        ],
+        "additive_new_columns_accepted": [
+          "campaign_tag"
+        ]
+      }
+    },
+    {
+      "test_id": "FI-04",
+      "name": "Partial Failure and Recovery",
+      "passed": true,
+      "evidence": {
+        "initial_run_status": "FAILED",
+        "failed_stage": "etl_transform",
+        "raw_files_preserved_after_failure": 6,
+        "curated_parquet_after_failure": 0,
+        "recovered_run_status": "RECOVERED_SUCCEEDED",
+        "baseline_unique_orders": 283,
+        "recovered_unique_orders": 283,
+        "baseline_net_sales": 4581678.33,
+        "recovered_net_sales": 4581678.33,
+        "exact_totals_match": true
+      }
+    },
+    {
+      "test_id": "FI-05",
+      "name": "Permission Denial",
+      "passed": true,
+      "evidence": {
+        "analytics_write_raw": {
+          "allowed": false,
+          "error": "Access denied: role=analytics_readonly action=s3:PutObject key=raw/source=orders/ingest_date=2026-12-27/unauthorized.csv reason=Explicit DENY by bucket policy (DenyAnalyticsRoleWriteToRaw)."
+        },
+        "analytics_delete_raw": {
+          "allowed": false,
+          "error": "Access denied: role=analytics_readonly action=s3:DeleteObject key=raw/source=orders/ingest_date=2026-12-27/sample.csv reason=Explicit DENY by bucket policy (DenyRawDeleteForEveryoneExceptBreakGlass)."
+        },
+        "analytics_write_curated": {
+          "allowed": false,
+          "error": "Access denied: role=analytics_readonly action=s3:PutObject key=curated/orders/order_date=2026-12-27/tamper.parquet reason=Explicit DENY by bucket policy (DenyAnalyticsRoleWriteToRaw)."
+        },
+        "analytics_read_raw": {
+          "allowed": false,
+          "error": "Access denied: role=analytics_readonly action=s3:GetObject key=raw/source=orders/ingest_date=2026-12-27/sample.csv reason=Explicit DENY by IAM role policy 'analytics_readonly' (ExplicitDenyReadRawAndRestrictedPII)."
+        },
+        "analytics_read_curated": {
+          "allowed": true,
+          "error": null
+        }
+      }
+    },
+    {
+      "test_id": "FI-06",
+      "name": "Bad Records Quarantine",
+      "passed": true,
+      "evidence": {
+        "pipeline_status": "SUCCEEDED",
+        "orders_dq": {
+          "source": "orders",
+          "schema_version": "1.0",
+          "input_records": 6,
+          "accepted_records": 1,
+          "rejected_records": 5,
+          "duplicate_records": 0,
+          "reconciled": true,
+          "rejection_rate_pct": 83.3333,
+          "duplicate_rate_pct": 0.0,
+          "late_event_count": 0,
+          "rejection_reasons": {
+            "MISSING_MANDATORY_KEY": 1,
+            "INVALID_TIMESTAMP": 1,
+            "INVALID_QUANTITY": 1,
+            "INVALID_UNIT_PRICE": 1,
+            "DISCOUNT_EXCEEDS_GROSS": 1
+          },
+          "affected_partitions": [
+            "order_date=2026-12-20"
+          ],
+          "cross_run_duplicates_removed": 0,
+          "parquet_files_written": 1,
+          "compaction": {
+            "files_before": 1,
+            "files_after": 1
+          }
+        },
+        "stream_dq": {
+          "source": "stream_events",
+          "schema_version": "1.0",
+          "input_records": 5,
+          "accepted_records": 1,
+          "rejected_records": 4,
+          "duplicate_records": 0,
+          "reconciled": true,
+          "rejection_rate_pct": 80.0,
+          "duplicate_rate_pct": 0.0,
+          "late_event_count": 0,
+          "rejection_reasons": {
+            "INGESTION_QUARANTINE": 4
+          },
+          "affected_partitions": [
+            "event_date=2026-12-20"
+          ],
+          "cross_run_duplicates_removed": 0,
+          "parquet_files_written": 1,
+          "compaction": {
+            "files_before": 1,
+            "files_after": 1
+          }
+        },
+        "curated_valid_order_count": 1,
+        "curated_valid_order_net_amount": 950.0
+      }
+    }
+  ]
+}

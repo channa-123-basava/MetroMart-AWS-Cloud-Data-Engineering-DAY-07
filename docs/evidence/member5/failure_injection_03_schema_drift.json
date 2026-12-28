@@ -1,0 +1,22 @@
+{
+  "test_id": "FI-03",
+  "name": "Schema Drift & Evolution",
+  "passed": true,
+  "evidence": {
+    "breaking_drift_status": "QUARANTINED_SCHEMA_DRIFT",
+    "breaking_missing_required": [
+      "unit_price"
+    ],
+    "breaking_unexpected_columns": [
+      "price_amt"
+    ],
+    "quarantined_file_count": 1,
+    "additive_column_status": "BACKWARD_COMPATIBLE_ADDITION",
+    "additive_optional_columns": [
+      "promo_code"
+    ],
+    "additive_new_columns_accepted": [
+      "campaign_tag"
+    ]
+  }
+}

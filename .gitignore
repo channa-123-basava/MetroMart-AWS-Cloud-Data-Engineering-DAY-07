@@ -221,3 +221,16 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# MetroMart local runtime data lake & ephemeral artifacts
+data_lake/
+runtime_state/
+incoming_data/
+spark-warehouse/
+metastore_db/
+derby.log
+*.pem
+*.key
+aws_credentials*
+.aws/
+

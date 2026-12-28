@@ -1,0 +1,55 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "AllowListRawAndQuarantinePrefixes",
+      "Effect": "Allow",
+      "Action": ["s3:ListBucket", "s3:GetBucketLocation"],
+      "Resource": "arn:aws:s3:::metromart-datalake-dev-ap-south-1",
+      "Condition": {
+        "StringLike": {
+          "s3:prefix": ["raw/*", "quarantine/*", "metadata/*", "checkpoints/*"]
+        }
+      }
+    },
+    {
+      "Sid": "AllowWriteRawQuarantineMetadataCheckpointsOnly",
+      "Effect": "Allow",
+      "Action": ["s3:PutObject", "s3:GetObject"],
+      "Resource": [
+        "arn:aws:s3:::metromart-datalake-dev-ap-south-1/raw/*",
+        "arn:aws:s3:::metromart-datalake-dev-ap-south-1/quarantine/*",
+        "arn:aws:s3:::metromart-datalake-dev-ap-south-1/metadata/*",
+        "arn:aws:s3:::metromart-datalake-dev-ap-south-1/checkpoints/*"
+      ]
+    },
+    {
+      "Sid": "DenyRawOverwriteDeleteAndCuratedWrite",
+      "Effect": "Deny",
+      "Action": ["s3:DeleteObject", "s3:DeleteObjectVersion", "s3:PutObject"],
+      "Resource": [
+        "arn:aws:s3:::metromart-datalake-dev-ap-south-1/curated/*"
+      ]
+    },
+    {
+      "Sid": "DenyRawDelete",
+      "Effect": "Deny",
+      "Action": ["s3:DeleteObject", "s3:DeleteObjectVersion"],
+      "Resource": [
+        "arn:aws:s3:::metromart-datalake-dev-ap-south-1/raw/*"
+      ]
+    },
+    {
+      "Sid": "AllowKMSGenerateDataKeyForIngestion",
+      "Effect": "Allow",
+      "Action": ["kms:Encrypt", "kms:Decrypt", "kms:GenerateDataKey"],
+      "Resource": "arn:aws:kms:ap-south-1:ACCOUNT_ID_PLACEHOLDER:key/KMS_KEY_ID_PLACEHOLDER"
+    },
+    {
+      "Sid": "AllowCloudWatchLogsWrite",
+      "Effect": "Allow",
+      "Action": ["logs:CreateLogGroup", "logs:CreateLogStream", "logs:PutLogEvents"],
+      "Resource": "arn:aws:logs:ap-south-1:ACCOUNT_ID_PLACEHOLDER:log-group:/metromart/ingestion:*"
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "Version": "2012-10-17",
+  "Id": "metromart-datalake-kms-key-policy",
+  "Statement": [
+    {
+      "Sid": "EnableRootAccountPermissions",
+      "Effect": "Allow",
+      "Principal": { "AWS": "arn:aws:iam::ACCOUNT_ID_PLACEHOLDER:root" },
+      "Action": "kms:*",
+      "Resource": "*"
+    },
+    {
+      "Sid": "AllowKeyAdministrationBySecurityAdmin",
+      "Effect": "Allow",
+      "Principal": { "AWS": "arn:aws:iam::ACCOUNT_ID_PLACEHOLDER:role/metromart-security-admin-role" },
+      "Action": [
+        "kms:Create*",
+        "kms:Describe*",
+        "kms:Enable*",
+        "kms:List*",
+        "kms:Put*",
+        "kms:Update*",
+        "kms:Revoke*",
+        "kms:Disable*",
+        "kms:Get*",
+        "kms:Delete*",
+        "kms:TagResource",
+        "kms:UntagResource",
+        "kms:ScheduleKeyDeletion",
+        "kms:CancelKeyDeletion"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "AllowIngestionAndTransformRolesUseKey",
+      "Effect": "Allow",
+      "Principal": {
+        "AWS": [
+          "arn:aws:iam::ACCOUNT_ID_PLACEHOLDER:role/metromart-ingestion-role",
+          "arn:aws:iam::ACCOUNT_ID_PLACEHOLDER:role/metromart-transformation-role"
+        ]
+      },
+      "Action": ["kms:Encrypt", "kms:Decrypt", "kms:ReEncrypt*", "kms:GenerateDataKey*", "kms:DescribeKey"],
+      "Resource": "*"
+    },
+    {
+      "Sid": "AllowAnalyticsRoleDecryptOnly",
+      "Effect": "Allow",
+      "Principal": { "AWS": "arn:aws:iam::ACCOUNT_ID_PLACEHOLDER:role/metromart-analytics-readonly-role" },
+      "Action": ["kms:Decrypt", "kms:DescribeKey"],
+      "Resource": "*"
+    }
+  ]
+}

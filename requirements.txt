@@ -1,0 +1,13 @@
+# Core reproducible local simulation dependencies
+pandas>=2.2.0
+numpy>=1.26.0
+pyarrow>=16.0.0
+duckdb>=1.0.0
+jsonschema>=4.20.0
+PyYAML>=6.0.0
+cryptography>=42.0.0
+matplotlib>=3.8.0
+pytest>=8.0.0
+
+# Optional: full Spark / AWS Glue local testing (requires Java 17; on Windows also requires HADOOP_HOME/winutils.exe for Parquet writes)
+pyspark>=3.5.0

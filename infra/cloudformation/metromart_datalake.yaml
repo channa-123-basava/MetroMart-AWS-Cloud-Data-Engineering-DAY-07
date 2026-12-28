@@ -1,0 +1,314 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: >
+  MetroMart Day 07 AWS Serverless Data Lake infrastructure.
+  NOTE: Template only - DO NOT deploy without explicit approval (AWS costs apply).
+
+Parameters:
+  EnvironmentName:
+    Type: String
+    Default: dev
+    AllowedValues: [dev, staging, prod]
+  BucketPrefix:
+    Type: String
+    Default: metromart-datalake
+  GlueDatabaseName:
+    Type: String
+    Default: metromart_curated_db
+
+Resources:
+  DataLakeKmsKey:
+    Type: AWS::KMS::Key
+    Properties:
+      Description: KMS Customer Managed Key for MetroMart Data Lake encryption at rest
+      EnableKeyRotation: true
+      KeyPolicy:
+        Version: "2012-10-17"
+        Statement:
+          - Sid: EnableRootPermissions
+            Effect: Allow
+            Principal:
+              AWS: !Sub "arn:aws:iam::${AWS::AccountId}:root"
+            Action: "kms:*"
+            Resource: "*"
+          - Sid: AllowRoleUsage
+            Effect: Allow
+            Principal:
+              AWS:
+                - !GetAtt IngestionRole.Arn
+                - !GetAtt TransformationRole.Arn
+            Action:
+              - kms:Encrypt
+              - kms:Decrypt
+              - kms:GenerateDataKey*
+              - kms:DescribeKey
+            Resource: "*"
+          - Sid: AllowAnalyticsDecryptOnly
+            Effect: Allow
+            Principal:
+              AWS: !GetAtt AnalyticsReadOnlyRole.Arn
+            Action:
+              - kms:Decrypt
+              - kms:DescribeKey
+            Resource: "*"
+
+  DataLakeKmsAlias:
+    Type: AWS::KMS::Alias
+    Properties:
+      AliasName: !Sub "alias/${BucketPrefix}-${EnvironmentName}-kms"
+      TargetKeyId: !Ref DataLakeKmsKey
+
+  DataLakeBucket:
+    Type: AWS::S3::Bucket
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      BucketName: !Sub "${BucketPrefix}-${EnvironmentName}-${AWS::Region}-${AWS::AccountId}"
+      VersioningConfiguration:
+        Status: Enabled
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+      BucketEncryption:
+        ServerSideEncryptionConfiguration:
+          - ServerSideEncryptionByDefault:
+              SSEAlgorithm: aws:kms
+              KMSMasterKeyID: !GetAtt DataLakeKmsKey.Arn
+            BucketKeyEnabled: true
+      LifecycleConfiguration:
+        Rules:
+          - Id: RawZoneLifecycle
+            Status: Enabled
+            Prefix: raw/
+            Transitions:
+              - TransitionInDays: 30
+                StorageClass: STANDARD_IA
+              - TransitionInDays: 90
+                StorageClass: GLACIER
+            ExpirationInDays: 365
+            NoncurrentVersionExpiration:
+              NoncurrentDays: 60
+          - Id: QuarantineRetention
+            Status: Enabled
+            Prefix: quarantine/
+            ExpirationInDays: 90
+          - Id: CuratedTiering
+            Status: Enabled
+            Prefix: curated/
+            Transitions:
+              - TransitionInDays: 90
+                StorageClass: STANDARD_IA
+          - Id: AthenaResultsCleanup
+            Status: Enabled
+            Prefix: analytics/athena-results/
+            ExpirationInDays: 14
+          - Id: AbortIncompleteMultipartUploads
+            Status: Enabled
+            AbortIncompleteMultipartUpload:
+              DaysAfterInitiation: 7
+
+  DataLakeBucketPolicy:
+    Type: AWS::S3::BucketPolicy
+    Properties:
+      Bucket: !Ref DataLakeBucket
+      PolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Sid: DenyInsecureTransport
+            Effect: Deny
+            Principal: "*"
+            Action: "s3:*"
+            Resource:
+              - !GetAtt DataLakeBucket.Arn
+              - !Sub "${DataLakeBucket.Arn}/*"
+            Condition:
+              Bool:
+                aws:SecureTransport: "false"
+          - Sid: DenyUnencryptedUploads
+            Effect: Deny
+            Principal: "*"
+            Action: "s3:PutObject"
+            Resource: !Sub "${DataLakeBucket.Arn}/*"
+            Condition:
+              StringNotEquals:
+                s3:x-amz-server-side-encryption: "aws:kms"
+          - Sid: DenyAnalyticsWriteToProtectedZones
+            Effect: Deny
+            Principal:
+              AWS: !GetAtt AnalyticsReadOnlyRole.Arn
+            Action:
+              - s3:PutObject
+              - s3:DeleteObject
+              - s3:DeleteObjectVersion
+            Resource:
+              - !Sub "${DataLakeBucket.Arn}/raw/*"
+              - !Sub "${DataLakeBucket.Arn}/quarantine/*"
+              - !Sub "${DataLakeBucket.Arn}/curated/*"
+
+  IngestionRole:
+    Type: AWS::IAM::Role
+    Properties:
+      RoleName: !Sub "${BucketPrefix}-ingestion-role-${EnvironmentName}"
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Principal:
+              Service:
+                - lambda.amazonaws.com
+                - firehose.amazonaws.com
+            Action: sts:AssumeRole
+      Policies:
+        - PolicyName: IngestionLeastPrivilege
+          PolicyDocument:
+            Version: "2012-10-17"
+            Statement:
+              - Effect: Allow
+                Action: [s3:PutObject, s3:GetObject]
+                Resource:
+                  - !Sub "${DataLakeBucket.Arn}/raw/*"
+                  - !Sub "${DataLakeBucket.Arn}/quarantine/*"
+                  - !Sub "${DataLakeBucket.Arn}/metadata/*"
+                  - !Sub "${DataLakeBucket.Arn}/checkpoints/*"
+              - Effect: Deny
+                Action: [s3:PutObject, s3:DeleteObject, s3:DeleteObjectVersion]
+                Resource: !Sub "${DataLakeBucket.Arn}/curated/*"
+              - Effect: Deny
+                Action: [s3:DeleteObject, s3:DeleteObjectVersion]
+                Resource: !Sub "${DataLakeBucket.Arn}/raw/*"
+
+  TransformationRole:
+    Type: AWS::IAM::Role
+    Properties:
+      RoleName: !Sub "${BucketPrefix}-transformation-role-${EnvironmentName}"
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Principal:
+              Service: glue.amazonaws.com
+            Action: sts:AssumeRole
+      Policies:
+        - PolicyName: TransformationLeastPrivilege
+          PolicyDocument:
+            Version: "2012-10-17"
+            Statement:
+              - Effect: Allow
+                Action: [s3:ListBucket, s3:GetBucketLocation]
+                Resource: !GetAtt DataLakeBucket.Arn
+              - Effect: Allow
+                Action: [s3:GetObject, s3:GetObjectVersion]
+                Resource: !Sub "${DataLakeBucket.Arn}/raw/*"
+              - Effect: Allow
+                Action: [s3:GetObject, s3:PutObject, s3:DeleteObject]
+                Resource:
+                  - !Sub "${DataLakeBucket.Arn}/curated/*"
+                  - !Sub "${DataLakeBucket.Arn}/quarantine/*"
+                  - !Sub "${DataLakeBucket.Arn}/metadata/*"
+              - Effect: Deny
+                Action: [s3:PutObject, s3:DeleteObject, s3:DeleteObjectVersion]
+                Resource: !Sub "${DataLakeBucket.Arn}/raw/*"
+              - Effect: Allow
+                Action:
+                  - glue:GetDatabase
+                  - glue:GetTable
+                  - glue:GetTables
+                  - glue:CreateTable
+                  - glue:UpdateTable
+                  - glue:GetPartition
+                  - glue:GetPartitions
+                  - glue:CreatePartition
+                  - glue:BatchCreatePartition
+                Resource:
+                  - !Sub "arn:aws:glue:${AWS::Region}:${AWS::AccountId}:catalog"
+                  - !Sub "arn:aws:glue:${AWS::Region}:${AWS::AccountId}:database/${GlueDatabaseName}"
+                  - !Sub "arn:aws:glue:${AWS::Region}:${AWS::AccountId}:table/${GlueDatabaseName}/*"
+
+  AnalyticsReadOnlyRole:
+    Type: AWS::IAM::Role
+    Properties:
+      RoleName: !Sub "${BucketPrefix}-analytics-readonly-role-${EnvironmentName}"
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Principal:
+              Service: athena.amazonaws.com
+            Action: sts:AssumeRole
+      Policies:
+        - PolicyName: AnalyticsReadOnlyLeastPrivilege
+          PolicyDocument:
+            Version: "2012-10-17"
+            Statement:
+              - Effect: Allow
+                Action: [s3:ListBucket, s3:GetBucketLocation]
+                Resource: !GetAtt DataLakeBucket.Arn
+                Condition:
+                  StringLike:
+                    s3:prefix: ["curated/*", "analytics/*"]
+              - Effect: Allow
+                Action: [s3:GetObject]
+                Resource: !Sub "${DataLakeBucket.Arn}/curated/*"
+              - Effect: Allow
+                Action: [s3:PutObject, s3:GetObject]
+                Resource: !Sub "${DataLakeBucket.Arn}/analytics/athena-results/*"
+              - Effect: Deny
+                Action: [s3:PutObject, s3:DeleteObject, s3:DeleteObjectVersion]
+                Resource:
+                  - !Sub "${DataLakeBucket.Arn}/raw/*"
+                  - !Sub "${DataLakeBucket.Arn}/quarantine/*"
+                  - !Sub "${DataLakeBucket.Arn}/curated/*"
+              - Effect: Deny
+                Action: [s3:GetObject, s3:GetObjectVersion]
+                Resource:
+                  - !Sub "${DataLakeBucket.Arn}/raw/*"
+                  - !Sub "${DataLakeBucket.Arn}/curated_restricted/*"
+              - Effect: Allow
+                Action: [glue:GetDatabase, glue:GetDatabases, glue:GetTable, glue:GetTables, glue:GetPartition, glue:GetPartitions]
+                Resource:
+                  - !Sub "arn:aws:glue:${AWS::Region}:${AWS::AccountId}:catalog"
+                  - !Sub "arn:aws:glue:${AWS::Region}:${AWS::AccountId}:database/${GlueDatabaseName}"
+                  - !Sub "arn:aws:glue:${AWS::Region}:${AWS::AccountId}:table/${GlueDatabaseName}/*"
+
+  GlueCuratedDatabase:
+    Type: AWS::Glue::Database
+    Properties:
+      CatalogId: !Ref AWS::AccountId
+      DatabaseInput:
+        Name: !Ref GlueDatabaseName
+        Description: Curated governed analytics database for MetroMart Day 07 data lake
+
+  AthenaWorkGroup:
+    Type: AWS::Athena::WorkGroup
+    Properties:
+      Name: !Sub "${BucketPrefix}-analytics-${EnvironmentName}"
+      State: ENABLED
+      WorkGroupConfiguration:
+        EnforceWorkGroupConfiguration: true
+        PublishCloudWatchMetricsEnabled: true
+        ResultConfiguration:
+          OutputLocation: !Sub "s3://${DataLakeBucket}/analytics/athena-results/"
+          EncryptionConfiguration:
+            EncryptionOption: SSE_KMS
+            KmsKey: !GetAtt DataLakeKmsKey.Arn
+
+  PipelineLogGroup:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub "/metromart/${EnvironmentName}/pipeline"
+      RetentionInDays: 30
+
+Outputs:
+  BucketName:
+    Value: !Ref DataLakeBucket
+  KmsKeyArn:
+    Value: !GetAtt DataLakeKmsKey.Arn
+  IngestionRoleArn:
+    Value: !GetAtt IngestionRole.Arn
+  TransformationRoleArn:
+    Value: !GetAtt TransformationRole.Arn
+  AnalyticsReadOnlyRoleArn:
+    Value: !GetAtt AnalyticsReadOnlyRole.Arn
+  GlueDatabaseName:
+    Value: !Ref GlueCuratedDatabase

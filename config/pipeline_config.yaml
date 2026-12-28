@@ -1,0 +1,111 @@
+project:
+  name: "metromart-datalake"
+  display_name: "MetroMart AWS Serverless Data Lake"
+  environment: "local-sim"
+  aws_region: "ap-south-1"
+  bucket_name: "metromart-datalake-dev-ap-south-1"
+  glue_database: "metromart_curated_db"
+  kms_key_alias: "alias/metromart-datalake-kms"
+
+storage:
+  local_root: "data_lake"
+  incoming_root: "incoming_data"
+  zones:
+    raw: "raw"
+    quarantine: "quarantine"
+    curated: "curated"
+    metadata: "metadata"
+    checkpoints: "checkpoints"
+    analytics: "analytics"
+  versioning_enabled: true
+  encryption_at_rest: "aws:kms"
+  block_public_access: true
+  lifecycle_days:
+    raw_ia_transition: 30
+    raw_glacier_transition: 90
+    raw_expiration: 365
+    quarantine_expiration: 90
+    curated_ia_transition: 90
+    noncurrent_version_expiration: 60
+
+dataset:
+  seed: 42
+  order_rows: 22000
+  payment_rows: 21800
+  inventory_event_rows: 6000
+  delivery_event_rows: 19000
+  customer_rows: 2500
+  product_rows: 80
+  stream_event_rows: 6000
+  start_date: "2026-12-01"
+  end_date: "2026-12-27"
+  late_event_lookback_days: 7
+  duplicate_rate: 0.03
+  bad_record_rate: 0.02
+
+etl:
+  engine: "local_pyarrow"   # "local_pyarrow" (Windows-safe) or "pyspark" (AWS Glue / Linux / Windows with winutils)
+  compression: "snappy"
+  compact_partitions: true
+  partitions:
+    orders: ["order_date"]
+    payments: ["payment_date"]
+    inventory_events: ["event_date"]
+    delivery_events: ["event_date"]
+    stream_events: ["event_date"]
+    customer_master: []
+  pii_salt_env_var: "METROMART_PII_SALT"
+  default_pii_salt_demo: "metromart-synthetic-demo-salt-v1"
+  channel_mapping:
+    web: "WEB"
+    website: "WEB"
+    online: "WEB"
+    ecom: "WEB"
+    app: "MOBILE_APP"
+    mobile: "MOBILE_APP"
+    mobile_app: "MOBILE_APP"
+    ios: "MOBILE_APP"
+    android: "MOBILE_APP"
+    store: "STORE"
+    pos: "STORE"
+    retail: "STORE"
+    physical_store: "STORE"
+  order_status_mapping:
+    placed: "PLACED"
+    new: "PLACED"
+    confirmed: "CONFIRMED"
+    shipped: "SHIPPED"
+    dispatched: "SHIPPED"
+    delivered: "DELIVERED"
+    completed: "DELIVERED"
+    cancelled: "CANCELLED"
+    canceled: "CANCELLED"
+    cancel: "CANCELLED"
+    returned: "RETURNED"
+  payment_status_mapping:
+    settled: "SETTLED"
+    paid: "SETTLED"
+    completed: "SETTLED"
+    success: "SETTLED"
+    pending: "PENDING"
+    initiated: "PENDING"
+    failed: "FAILED"
+    declined: "FAILED"
+    refunded: "REFUNDED"
+  delivery_status_mapping:
+    created: "CREATED"
+    picked_up: "PICKED_UP"
+    in_transit: "IN_TRANSIT"
+    out_for_delivery: "OUT_FOR_DELIVERY"
+    delivered: "DELIVERED"
+    delayed: "DELAYED"
+    failed_attempt: "FAILED_ATTEMPT"
+    returned_to_origin: "RETURNED_TO_ORIGIN"
+
+monitoring:
+  max_rejection_rate_pct: 5.0
+  max_freshness_lag_minutes: 1440
+  max_ingestion_latency_seconds: 120
+  min_success_rate_pct: 95.0
+  max_retries: 2
+  retry_backoff_seconds: 0.2

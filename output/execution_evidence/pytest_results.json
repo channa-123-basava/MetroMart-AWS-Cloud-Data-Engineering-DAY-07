@@ -1,0 +1,7 @@
+{
+  "run_at": "2026-12-28T11:26:00.939851+00:00",
+  "return_code": 0,
+  "status": "PASS",
+  "stdout": ".............                                                            [100%]\n13 passed in 76.52s (0:01:16)\nSUCCESS: The process with PID 24364 (child process of PID 10420) has been terminated.\nSUCCESS: The process with PID 10420 (child process of PID 11820) has been terminated.\nSUCCESS: The process with PID 11820 (child process of PID 1356) has been terminated.\n",
+  "stderr": ""
+}

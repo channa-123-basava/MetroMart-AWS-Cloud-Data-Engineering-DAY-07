@@ -1,0 +1,46 @@
+{
+  "tests": [
+    {
+      "test_name": "Duplicate file delivery",
+      "test_input": "same checksum delivered twice",
+      "expected_result": "second delivery skipped",
+      "actual_result": "ledger reports completed",
+      "status": "PASS"
+    },
+    {
+      "test_name": "Late event",
+      "test_input": "event_time 2 hours before ingestion",
+      "expected_result": "is_late=true",
+      "actual_result": "is_late=true",
+      "status": "PASS"
+    },
+    {
+      "test_name": "Schema drift",
+      "test_input": "required order_id renamed",
+      "expected_result": "missing required column detected",
+      "actual_result": "missing order_id detected",
+      "status": "PASS"
+    },
+    {
+      "test_name": "Partial failure",
+      "test_input": "processing marked failed",
+      "expected_result": "safe retry allowed",
+      "actual_result": "status=failed, completed=false",
+      "status": "PASS"
+    },
+    {
+      "test_name": "Bad records",
+      "test_input": "missing ID, unknown type, invalid timestamps",
+      "expected_result": "multiple rejection reasons",
+      "actual_result": "missing ID and invalid timestamps detected",
+      "status": "PASS"
+    },
+    {
+      "test_name": "Permission simulation",
+      "test_input": "analytics role policy",
+      "expected_result": "raw read-only, curated writable",
+      "actual_result": "policy assertions passed",
+      "status": "PASS"
+    }
+  ]
+}

@@ -1,0 +1,115 @@
+{
+  "run_id": "6b2a12704072401cb45c79d995a09263",
+  "execution_status": "SUCCESS",
+  "start_time": "2026-12-28T11:27:17.117270+00:00",
+  "end_time": "2026-12-28T11:29:20.817349+00:00",
+  "execution_duration_seconds": 123.700079,
+  "processing_latency_seconds": 123.700079,
+  "source_freshness_seconds": 0.0,
+  "total_input_records": 67853,
+  "accepted_records": 67500,
+  "rejected_records": 53,
+  "duplicate_records": 300,
+  "data_quality_percentage": 99.47975771152345,
+  "curated_datasets_generated": 9,
+  "quarantine_datasets_generated": 6,
+  "error_summary": [],
+  "skipped_files": [],
+  "schema_drift": {},
+  "datasets": {
+    "customers": {
+      "total_input_records": 2500,
+      "accepted_records": 2500,
+      "rejected_records": 0,
+      "duplicate_records": 0,
+      "missing_field_records": 0,
+      "invalid_timestamp_records": 0,
+      "invalid_monetary_records": 0,
+      "invalid_status_records": 0,
+      "referential_integrity_failures": 0,
+      "data_quality_percentage": 100.0,
+      "rejection_reason_counts": {}
+    },
+    "orders": {
+      "total_input_records": 20130,
+      "accepted_records": 20000,
+      "rejected_records": 30,
+      "duplicate_records": 100,
+      "missing_field_records": 6,
+      "invalid_timestamp_records": 6,
+      "invalid_monetary_records": 6,
+      "invalid_status_records": 6,
+      "referential_integrity_failures": 0,
+      "data_quality_percentage": 99.35,
+      "rejection_reason_counts": {
+        "invalid_order_status": 6,
+        "missing_order_id": 6,
+        "invalid_order_timestamp": 6,
+        "invalid_quantity": 6,
+        "invalid_unit_price": 6
+      }
+    },
+    "payments": {
+      "total_input_records": 19050,
+      "accepted_records": 19000,
+      "rejected_records": 0,
+      "duplicate_records": 50,
+      "missing_field_records": 0,
+      "invalid_timestamp_records": 0,
+      "invalid_monetary_records": 0,
+      "invalid_status_records": 0,
+      "referential_integrity_failures": 0,
+      "data_quality_percentage": 99.74,
+      "rejection_reason_counts": {}
+    },
+    "inventory": {
+      "total_input_records": 5550,
+      "accepted_records": 5500,
+      "rejected_records": 10,
+      "duplicate_records": 40,
+      "missing_field_records": 5,
+      "invalid_timestamp_records": 5,
+      "invalid_monetary_records": 0,
+      "invalid_status_records": 0,
+      "referential_integrity_failures": 0,
+      "data_quality_percentage": 99.1,
+      "rejection_reason_counts": {
+        "missing_event_id": 5,
+        "invalid_event_timestamp": 5
+      }
+    },
+    "deliveries": {
+      "total_input_records": 15060,
+      "accepted_records": 15000,
+      "rejected_records": 10,
+      "duplicate_records": 50,
+      "missing_field_records": 5,
+      "invalid_timestamp_records": 0,
+      "invalid_monetary_records": 0,
+      "invalid_status_records": 5,
+      "referential_integrity_failures": 0,
+      "data_quality_percentage": 99.6,
+      "rejection_reason_counts": {
+        "missing_order_id": 5,
+        "invalid_delivery_status": 5
+      }
+    },
+    "stream": {
+      "total_input_records": 5563,
+      "accepted_records": 5500,
+      "rejected_records": 3,
+      "duplicate_records": 60,
+      "missing_field_records": 1,
+      "invalid_timestamp_records": 1,
+      "invalid_monetary_records": 0,
+      "invalid_status_records": 0,
+      "referential_integrity_failures": 0,
+      "data_quality_percentage": 98.87,
+      "rejection_reason_counts": {
+        "invalid_event_type": 1,
+        "missing_event_id": 1,
+        "invalid_event_time": 1
+      }
+    }
+  }
+}

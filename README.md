@@ -1,2 +1,144 @@
-# MetroMart-AWS-Cloud-Data-Engineering-DAY-07
-HCLTech Hackathon Day 07 – AWS Serverless Data Lake, Batch and Streaming Ingestion, PySpark ETL, Data Governance, Athena Analytics and Failure Recovery.
+# MetroMart – ETL & Data Quality Engineering Pipeline
+
+This project is a local, production-style PySpark ETL and data-quality pipeline for the MetroMart synthetic retail dataset. It does not deploy AWS services. Local folders simulate a data lake and the README maps them to AWS equivalents.
+
+## Architecture
+
+The pipeline loads six raw datasets, validates and cleans them, quarantines rejected records, deduplicates deterministic business keys, applies referential checks, transforms order analytics, and writes curated Parquet outputs. An ingestion ledger prevents repeated file delivery, while a streaming checkpoint supports replay-safe event processing.
+
+```text
+raw -> schema validation -> cleaning -> quarantine
+                         -> deduplication -> referential checks
+                         -> transformation -> curated Parquet
+                         -> metrics and logs
+```
+
+## Technologies
+
+- Python 3.11
+- PySpark 3.5.1
+- Apache Spark local mode
+- PyArrow
+- Pandas
+- Pytest
+- ReportLab
+- Java 8 or Java 17
+
+## Folder Structure
+
+```text
+MetroMart_ETL_Data_Quality/
+  data/raw/               Original source files
+  data/quarantine/        Rejected records
+  data/curated/           Curated Parquet datasets
+  data/checkpoints/       Ingestion ledger and stream checkpoint
+  src/                    Modular pipeline code
+  tests/                  Pytest suite
+  output/logs/            Rotating application log
+  output/metrics/         JSON and CSV metrics
+  output/reports/         Generated PDF report
+  output/execution_evidence/
+  docs/                   Architecture and rules
+```
+
+## Installation
+
+1. Install Python 3.11 and Java 8 or Java 17.
+2. From the project root:
+
+```powershell
+py -3.11 -m venv .venv
+.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+```
+
+3. Set `JAVA_HOME` if Java is not discovered automatically:
+
+```powershell
+$env:JAVA_HOME = "C:\Program Files\Eclipse Adoptium\jdk-8.0.514.1-hotspot"
+```
+
+## Run the Pipeline
+
+```powershell
+python run_pipeline.py
+```
+
+Use `--force` to reprocess files that are already completed in the ingestion ledger:
+
+```powershell
+python run_pipeline.py --force
+```
+
+The pipeline prints the execution summary and writes:
+
+- `data/curated/curated_*`
+- `data/quarantine/*`
+- `data/checkpoints/ingestion_ledger.csv`
+- `data/checkpoints/stream_checkpoint.json`
+- `output/metrics/latest.json`
+- `output/metrics/latest.csv`
+- `output/logs/metromart.log`
+
+## Tests and PDF Report
+
+```powershell
+python run_tests_and_report.py
+```
+
+This command executes pytest, records actual output in `output/execution_evidence/pytest_results.json`, and generates `output/reports/MetroMart_ETL_Data_Quality_Report.pdf`.
+
+The PDF report is generated only when metrics and test evidence are present. It does not fabricate execution results.
+
+## Data Quality Rules
+
+The pipeline records:
+
+- Total input records
+- Accepted records
+- Rejected records
+- Duplicate records
+- Missing-field records
+- Invalid timestamp records
+- Invalid monetary records
+- Invalid status records
+- Referential-integrity failures
+- Data quality percentage
+
+The data quality percentage is `accepted / total input * 100`.
+
+For reconciliation, `accepted + rejected + duplicate = total input`.
+
+## Failure-Injection Scenarios
+
+The test suite covers:
+
+1. Duplicate file delivery
+2. Late event detection
+3. Schema drift
+4. Partial failure and safe restart
+5. Bad records and multiple rejection reasons
+6. Analytics-role permission simulation
+
+The actual PASS/FAIL evidence is written to `output/execution_evidence/failure_scenario_results.json`.
+
+## AWS Equivalent Architecture
+
+The local implementation maps to:
+
+- Local raw folder -> Amazon S3 raw bucket
+- Local checkpoint ledger -> DynamoDB or S3 checkpoint metadata
+- Local stream JSON -> Amazon Kinesis Data Streams
+- Local Spark -> EMR, Glue, or an on-premises Spark cluster
+- Local curated folder -> Amazon S3 curated bucket
+- Local logs and metrics -> CloudWatch and S3 reporting
+
+No AWS account or AWS service was deployed by this project.
+
+## Limitations
+
+- Spark runs in local mode.
+- The ingestion ledger is a local CSV and is not concurrent-safe.
+- Permission simulation is a policy assertion, not an IAM deployment.
+- The PDF report depends on actual pipeline and test evidence.
+

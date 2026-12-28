@@ -1,0 +1,6 @@
+pyspark==3.5.1
+pyarrow==21.0.0
+pandas==2.3.3
+pytest==8.4.1
+reportlab==4.4.4
+

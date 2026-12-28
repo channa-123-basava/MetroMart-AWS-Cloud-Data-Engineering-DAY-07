@@ -1,0 +1,1 @@
+payment_id,order_id,payment_timestamp,payment_amount,payment_status,payment_method,_source_file,_source_dataset,_run_id,_source_checksum,_source_size,_schema_drift,_rejection_reasons,_processing_timestamp

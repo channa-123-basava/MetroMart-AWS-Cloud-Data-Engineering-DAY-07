@@ -1,0 +1,12 @@
+%% Diagram 03: Batch Ingestion Workflow (Member 2)
+flowchart LR
+    A["5 Incoming CSVs\n(70,059 rows)"] --> B["Compute SHA-256\n& Read Header"]
+    B --> C{"Checksum in\nfile_ledger?"}
+    C -- "YES (Replay)" --> D["DUPLICATE_SKIPPED\n(No re-land)"]
+    C -- "NO (New)" --> E["validate_csv_schema()\n(data_contracts.yaml)"]
+    E --> F{"Missing required\ncolumn?"}
+    F -- "YES (Breaking)" --> G["Quarantine\nreason=SCHEMA_DRIFT"]
+    F -- "NO (Conformant/Additive)" --> H["Immutable raw/ Landing\n+ manifest.jsonl"]
+    H --> I[("SQLite file_ledger\nstatus=LANDED")]
+    D -.-> I
+    G -.-> I

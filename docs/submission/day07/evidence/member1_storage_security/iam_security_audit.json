@@ -1,0 +1,145 @@
+{
+  "status": "PASS",
+  "lake_controls": {
+    "versioning_enabled": true,
+    "encryption_at_rest": "aws:kms",
+    "kms_key_alias": "alias/metromart-datalake-kms",
+    "block_public_access": true,
+    "distinct_zones_present": true
+  },
+  "policy_matrix_checks": [
+    {
+      "allowed": true,
+      "role": "ingestion",
+      "action": "s3:PutObject",
+      "object_key": "raw/source=orders/ingest_date=2026-12-27/test.csv",
+      "matched_statement": "AllowWriteRawQuarantineMetadataCheckpointsOnly",
+      "reason": "ALLOWED by IAM role policy 'ingestion' (AllowWriteRawQuarantineMetadataCheckpointsOnly).",
+      "expected_allowed": true,
+      "passed": true
+    },
+    {
+      "allowed": false,
+      "role": "ingestion",
+      "action": "s3:PutObject",
+      "object_key": "curated/orders/order_date=2026-12-27/part-0.parquet",
+      "matched_statement": "DenyRawOverwriteDeleteAndCuratedWrite",
+      "reason": "Explicit DENY by IAM role policy 'ingestion' (DenyRawOverwriteDeleteAndCuratedWrite).",
+      "expected_allowed": false,
+      "passed": true
+    },
+    {
+      "allowed": false,
+      "role": "ingestion",
+      "action": "s3:DeleteObject",
+      "object_key": "raw/source=orders/ingest_date=2026-12-27/test.csv",
+      "matched_statement": "DenyRawDeleteForEveryoneExceptBreakGlass",
+      "reason": "Explicit DENY by bucket policy (DenyRawDeleteForEveryoneExceptBreakGlass).",
+      "expected_allowed": false,
+      "passed": true
+    },
+    {
+      "allowed": true,
+      "role": "transformation",
+      "action": "s3:GetObject",
+      "object_key": "raw/source=orders/ingest_date=2026-12-27/test.csv",
+      "matched_statement": "AllowReadRawZoneOnly",
+      "reason": "ALLOWED by IAM role policy 'transformation' (AllowReadRawZoneOnly).",
+      "expected_allowed": true,
+      "passed": true
+    },
+    {
+      "allowed": true,
+      "role": "transformation",
+      "action": "s3:PutObject",
+      "object_key": "curated/orders/order_date=2026-12-27/part-0.parquet",
+      "matched_statement": "AllowReadWriteCuratedAndQuarantine",
+      "reason": "ALLOWED by IAM role policy 'transformation' (AllowReadWriteCuratedAndQuarantine).",
+      "expected_allowed": true,
+      "passed": true
+    },
+    {
+      "allowed": false,
+      "role": "transformation",
+      "action": "s3:PutObject",
+      "object_key": "raw/source=orders/ingest_date=2026-12-27/test.csv",
+      "matched_statement": "DenyRawMutation",
+      "reason": "Explicit DENY by IAM role policy 'transformation' (DenyRawMutation).",
+      "expected_allowed": false,
+      "passed": true
+    },
+    {
+      "allowed": true,
+      "role": "analytics_readonly",
+      "action": "s3:GetObject",
+      "object_key": "curated/orders/order_date=2026-12-27/part-0.parquet",
+      "matched_statement": "AllowReadCuratedOnly",
+      "reason": "ALLOWED by IAM role policy 'analytics_readonly' (AllowReadCuratedOnly).",
+      "expected_allowed": true,
+      "passed": true
+    },
+    {
+      "allowed": true,
+      "role": "analytics_readonly",
+      "action": "s3:PutObject",
+      "object_key": "analytics/athena-results/query1.csv",
+      "matched_statement": "AllowWriteAthenaQueryResultsOnly",
+      "reason": "ALLOWED by IAM role policy 'analytics_readonly' (AllowWriteAthenaQueryResultsOnly).",
+      "expected_allowed": true,
+      "passed": true
+    },
+    {
+      "allowed": false,
+      "role": "analytics_readonly",
+      "action": "s3:PutObject",
+      "object_key": "raw/source=orders/ingest_date=2026-12-27/evil.csv",
+      "matched_statement": "DenyAnalyticsRoleWriteToRaw",
+      "reason": "Explicit DENY by bucket policy (DenyAnalyticsRoleWriteToRaw).",
+      "expected_allowed": false,
+      "passed": true
+    },
+    {
+      "allowed": false,
+      "role": "analytics_readonly",
+      "action": "s3:PutObject",
+      "object_key": "curated/orders/order_date=2026-12-27/tamper.parquet",
+      "matched_statement": "DenyAnalyticsRoleWriteToRaw",
+      "reason": "Explicit DENY by bucket policy (DenyAnalyticsRoleWriteToRaw).",
+      "expected_allowed": false,
+      "passed": true
+    },
+    {
+      "allowed": false,
+      "role": "analytics_readonly",
+      "action": "s3:GetObject",
+      "object_key": "raw/source=customer_master/ingest_date=2026-12-27/customer_master.csv",
+      "matched_statement": "ExplicitDenyReadRawAndRestrictedPII",
+      "reason": "Explicit DENY by IAM role policy 'analytics_readonly' (ExplicitDenyReadRawAndRestrictedPII).",
+      "expected_allowed": false,
+      "passed": true
+    },
+    {
+      "allowed": false,
+      "role": "analytics_readonly",
+      "action": "s3:GetObject",
+      "object_key": "curated_restricted/customers_pii/part-0.parquet",
+      "matched_statement": "ExplicitDenyReadRawAndRestrictedPII",
+      "reason": "Explicit DENY by IAM role policy 'analytics_readonly' (ExplicitDenyReadRawAndRestrictedPII).",
+      "expected_allowed": false,
+      "passed": true
+    }
+  ],
+  "transport_and_encryption_checks": {
+    "insecure_http_denied": true,
+    "unencrypted_put_denied": true,
+    "passed": true
+  },
+  "json_policy_validity": {
+    "infra/iam/ingestion_role_policy.json": true,
+    "infra/iam/transformation_role_policy.json": true,
+    "infra/iam/analytics_readonly_role_policy.json": true,
+    "infra/iam/bucket_policy.json": true,
+    "infra/kms/kms_key_policy.json": true,
+    "infra/s3/lifecycle_policy.json": true
+  }
+}

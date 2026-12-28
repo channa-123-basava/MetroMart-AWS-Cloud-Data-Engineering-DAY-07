@@ -1,0 +1,14 @@
+=== LOCAL SIMULATION: Live Curated Snappy Parquet Inspection (data_lake/curated/) ===
+
+[customer_master] files=1 rows=2,500 bytes=236,607
+  columns: customer_id:large_string, city:large_string, customer_segment:large_string, email_masked:large_string, email_hash:large_string, ingestion_time:large_string, run_id:large_string, row_hash:large_string
+[delivery_events] files=28 rows=18,721 bytes=920,121
+  columns: event_id:large_string, order_id:large_string, event_timestamp:large_string, delivery_status:large_string, location_id:large_string, ingestion_time:large_string, run_id:large_string, row_hash:large_string
+[inventory_events] files=27 rows=6,000 bytes=402,280
+  columns: event_id:large_string, product_id:large_string, event_timestamp:large_string, location_id:large_string, stock_change:int64, event_type:large_string, ingestion_time:large_string, run_id:large_string, row_hash:large_string
+[orders] files=27 rows=21,274 bytes=1,652,931
+  columns: order_id:large_string, customer_id:large_string, product_id:large_string, channel:large_string, order_timestamp:large_string, quantity:int64, unit_price:double, discount:double, gross_amount:double, net_amount:double, order_status:large_string, ingestion_time:large_string, run_id:large_string, row_hash:large_string
+[payments] files=28 rows=20,696 bytes=1,187,117
+  columns: payment_id:large_string, order_id:large_string, payment_timestamp:large_string, payment_amount:double, payment_status:large_string, payment_method:large_string, status_priority:int64, ingestion_time:large_string, run_id:large_string, row_hash:large_string
+[stream_events] files=11 rows=5,903 bytes=509,539
+  columns: event_id:large_string, event_type:large_string, event_time:large_string, ingestion_time:large_string, ingest_lag_seconds:double, is_late_event:bool, late_policy:large_string, shard_id:large_string, sequence_number:large_string, run_id:large_string, payload_json:large_string, payload_order_id:large_string, payload_product_id:large_string, payload_amount:double, payload_channel:large_string, payload_city:large_string, payload_stock_change:double, payload_delivery_status:large_string

@@ -1,0 +1,48 @@
+{
+  "namespace": "MetroMart/DataLake",
+  "run_id": "m1to4_20261228T084033Z_b34762",
+  "metrics": {
+    "RunId": "m1to4_20261228T084033Z_b34762",
+    "Timestamp": "2026-12-28T08:41:09.995263+00:00",
+    "SuccessfulRunPercentage": 100.0,
+    "IngestionLatencySeconds": 1.6728,
+    "RejectedRecordRatePct": 0.2485,
+    "FreshnessLagMinutes": 0.0,
+    "InputRecords": 76059,
+    "AcceptedRecords": 75094,
+    "RejectedRecords": 189,
+    "DuplicateRecords": 776,
+    "LateEvents": 293
+  },
+  "alarms": [
+    {
+      "alarm_name": "MetroMart-PipelineFailureAlarm",
+      "metric": "SuccessfulRunPercentage",
+      "threshold": 95.0,
+      "actual": 100.0,
+      "state": "OK"
+    },
+    {
+      "alarm_name": "MetroMart-HighRejectionRateAlarm",
+      "metric": "RejectedRecordRatePct",
+      "threshold": 5.0,
+      "actual": 0.2485,
+      "state": "OK"
+    },
+    {
+      "alarm_name": "MetroMart-IngestionLatencyAlarm",
+      "metric": "IngestionLatencySeconds",
+      "threshold": 120.0,
+      "actual": 1.6728,
+      "state": "OK"
+    },
+    {
+      "alarm_name": "MetroMart-FreshnessBreachAlarm",
+      "metric": "FreshnessLagMinutes",
+      "threshold": 1440.0,
+      "actual": 0.0,
+      "state": "OK"
+    }
+  ],
+  "any_alarm_firing": false
+}

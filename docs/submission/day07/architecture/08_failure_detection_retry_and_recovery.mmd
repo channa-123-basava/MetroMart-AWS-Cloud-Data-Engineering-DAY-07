@@ -1,0 +1,9 @@
+%% Diagram 08: Failure Detection, Classification, Retry & Recovery Workflow
+flowchart TD
+    A["Stage Execution\n_run_with_retry()"] --> B{"Exception?"}
+    B -- "NO" --> OK["Checkpoint SUCCEEDED\nin pipeline_runs.db"]
+    B -- "YES" --> C["classify_failure(exc)"]
+    C --> D{"TRANSIENT &\nretries < max (2)?"}
+    D -- "YES" --> R["Exponential Backoff\nsleep = base * 2^(n-1)"] --> A
+    D -- "NO (Fatal/Exhausted)" --> P["Preserve raw/ & LANDED ledger\nEmit CW Failure Alarm (0%)\noverall_status = FAILED"]
+    P --> M["Operator: --resume-run-id"] --> REC["Skip Completed Stages\nRun Failed -> End\nRECOVERED_SUCCEEDED"]

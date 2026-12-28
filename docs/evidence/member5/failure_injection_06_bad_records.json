@@ -1,0 +1,62 @@
+{
+  "test_id": "FI-06",
+  "name": "Bad Records Quarantine",
+  "passed": true,
+  "evidence": {
+    "pipeline_status": "SUCCEEDED",
+    "orders_dq": {
+      "source": "orders",
+      "schema_version": "1.0",
+      "input_records": 6,
+      "accepted_records": 1,
+      "rejected_records": 5,
+      "duplicate_records": 0,
+      "reconciled": true,
+      "rejection_rate_pct": 83.3333,
+      "duplicate_rate_pct": 0.0,
+      "late_event_count": 0,
+      "rejection_reasons": {
+        "MISSING_MANDATORY_KEY": 1,
+        "INVALID_TIMESTAMP": 1,
+        "INVALID_QUANTITY": 1,
+        "INVALID_UNIT_PRICE": 1,
+        "DISCOUNT_EXCEEDS_GROSS": 1
+      },
+      "affected_partitions": [
+        "order_date=2026-12-20"
+      ],
+      "cross_run_duplicates_removed": 0,
+      "parquet_files_written": 1,
+      "compaction": {
+        "files_before": 1,
+        "files_after": 1
+      }
+    },
+    "stream_dq": {
+      "source": "stream_events",
+      "schema_version": "1.0",
+      "input_records": 5,
+      "accepted_records": 1,
+      "rejected_records": 4,
+      "duplicate_records": 0,
+      "reconciled": true,
+      "rejection_rate_pct": 80.0,
+      "duplicate_rate_pct": 0.0,
+      "late_event_count": 0,
+      "rejection_reasons": {
+        "INGESTION_QUARANTINE": 4
+      },
+      "affected_partitions": [
+        "event_date=2026-12-20"
+      ],
+      "cross_run_duplicates_removed": 0,
+      "parquet_files_written": 1,
+      "compaction": {
+        "files_before": 1,
+        "files_after": 1
+      }
+    },
+    "curated_valid_order_count": 1,
+    "curated_valid_order_net_amount": 950.0
+  }
+}

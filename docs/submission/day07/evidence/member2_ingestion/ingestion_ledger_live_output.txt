@@ -1,0 +1,95 @@
+=== LOCAL SIMULATION: SQLite Ingestion Ledger Live Output (data_lake/metadata/ingestion_ledger.db) ===
+seen_events count: 5903
+
+--- file_ledger ---
+[
+  {
+    "id": 1,
+    "source": "orders",
+    "file_name": "orders_batch.csv",
+    "sha256_prefix": "67fa26262d6b56f3...",
+    "row_count": 22000,
+    "status": "PROCESSED",
+    "schema_status": "CONFORMANT",
+    "is_duplicate_delivery": 0
+  },
+  {
+    "id": 2,
+    "source": "payments",
+    "file_name": "payments_batch.csv",
+    "sha256_prefix": "9d141218f351fb60...",
+    "row_count": 20778,
+    "status": "PROCESSED",
+    "schema_status": "CONFORMANT",
+    "is_duplicate_delivery": 0
+  },
+  {
+    "id": 3,
+    "source": "inventory_events",
+    "file_name": "inventory_events.csv",
+    "sha256_prefix": "bdb46638af84f038...",
+    "row_count": 6027,
+    "status": "PROCESSED",
+    "schema_status": "CONFORMANT",
+    "is_duplicate_delivery": 0
+  },
+  {
+    "id": 4,
+    "source": "delivery_events",
+    "file_name": "delivery_events.csv",
+    "sha256_prefix": "51b60891a1911d4e...",
+    "row_count": 18752,
+    "status": "PROCESSED",
+    "schema_status": "CONFORMANT",
+    "is_duplicate_delivery": 0
+  },
+  {
+    "id": 5,
+    "source": "customer_master",
+    "file_name": "customer_master.csv",
+    "sha256_prefix": "a1e33890382aeb7e...",
+    "row_count": 2502,
+    "status": "PROCESSED",
+    "schema_status": "CONFORMANT",
+    "is_duplicate_delivery": 0
+  },
+  {
+    "id": 6,
+    "source": "stream_events",
+    "file_name": "stream_events.json",
+    "sha256_prefix": "2d53646f5c05dff6...",
+    "row_count": 6000,
+    "status": "PROCESSED",
+    "schema_status": "CONFORMANT",
+    "is_duplicate_delivery": 0
+  }
+]
+
+--- watermarks ---
+[
+  {
+    "source": "delivery_events",
+    "high_watermark": "2026-12-28T05:58:25+00:00",
+    "updated_run_id": "demo_rec_01"
+  },
+  {
+    "source": "inventory_events",
+    "high_watermark": "2026-12-27T23:53:46+00:00",
+    "updated_run_id": "demo_rec_01"
+  },
+  {
+    "source": "orders",
+    "high_watermark": "2026-12-27T23:59:00+00:00",
+    "updated_run_id": "demo_rec_01"
+  },
+  {
+    "source": "payments",
+    "high_watermark": "2026-12-28T03:33:41+00:00",
+    "updated_run_id": "demo_rec_01"
+  },
+  {
+    "source": "stream_events",
+    "high_watermark": "2026-12-27T23:57:20+00:00",
+    "updated_run_id": "demo_rec_01"
+  }
+]

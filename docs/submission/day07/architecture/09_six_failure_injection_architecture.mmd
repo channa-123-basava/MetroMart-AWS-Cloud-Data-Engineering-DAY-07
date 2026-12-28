@@ -1,0 +1,9 @@
+%% Diagram 09: Six Mandatory Failure-Injection Test Architecture (6/6 PASS)
+flowchart TB
+    H["Isolated Harness: scripts/run_failure_injection_tests.py\n(TemporaryDirectory per test | seed=42 | 300 orders / 200 stream)"]
+    H --> T1["FI-01 Duplicate Delivery\nbatch_dup=5, stream_acc=0, 283==283 -> PASS"]
+    H --> T2["FI-02 Late-Arriving Event\nWM preserved, 1 backfill + 1 beyond -> PASS"]
+    H --> T3["FI-03 Schema Drift & Evolution\nBreaking quarantined, additive accepted -> PASS"]
+    H --> T4["FI-04 Partial Failure & Recovery\nraw=6, curated=0 -> RECOVERED_SUCCEEDED -> PASS"]
+    H --> T5["FI-05 Permission Denial\n4 raw/curated ops EXPLICIT DENY -> PASS"]
+    H --> T6["FI-06 Bad Records Quarantine\nOrders 6=1+5 (INR 950), Stream 5=1+4 -> PASS"]

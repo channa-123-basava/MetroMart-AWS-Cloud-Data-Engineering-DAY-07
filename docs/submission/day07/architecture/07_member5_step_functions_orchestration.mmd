@@ -1,0 +1,11 @@
+%% Diagram 07: Member 5 - Step Functions (18 ASL States / 11 Python Stages)
+flowchart TD
+    S1["1. GenerateRunId"] --> S2["2. PreflightValidation"] --> S3["3. BatchIngestion (M2)"]
+    S3 --> S4["4. StreamIngestion (M2)"] --> S5["5. VerifyRawS3Data"] --> S6["6. GluePySparkTransform (M3)"]
+    S6 --> S7["7. DataQualityGate (M5)"] --> C1{"EvaluateQualityGate"}
+    C1 -- "FALSE" --> QF["QualityGateFailed"]
+    C1 -- "TRUE" --> S8["8. UpdateGlueCatalog (M4)"] --> S9["9. RunAthenaQueries (M4)"]
+    S9 --> S10["10. AnalyticsValidation (M5)"] --> S11["11. RecordCloudWatchMetrics"]
+    S11 --> S12["12. GenerateFinalReport"] --> OK(["PipelineSucceeded"])
+    S6 -. "Catch States.ALL" .-> CL["ClassifyAndHandleFailure"] --> SN["NotifyOpsFailure (SNS/CW)"] --> FL(["PipelineFailed"])
+    FL -. "--resume-run-id" .-> S6

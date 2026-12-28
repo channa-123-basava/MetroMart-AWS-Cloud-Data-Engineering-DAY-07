@@ -1,0 +1,527 @@
+{
+  "database_name": "metromart_curated_db",
+  "updated_by_run_id": "m1to4_20261228T084033Z_b34762",
+  "updated_at": "2026-12-28T08:41:09.017131+00:00",
+  "table_count": 6,
+  "registered_count": 6,
+  "tables": {
+    "orders": {
+      "table_name": "orders",
+      "database": "metromart_curated_db",
+      "status": "REGISTERED",
+      "storage_format": "PARQUET",
+      "compression": "SNAPPY",
+      "location": "s3://metromart-datalake-dev-ap-south-1/curated/orders/",
+      "local_path": "C:\\Users\\khamu\\OneDrive\\Desktop\\MetroMart-AWS-Cloud-Data-Engineering-DAY-07\\data_lake\\curated\\orders",
+      "partition_keys": [
+        "order_date"
+      ],
+      "partition_count": 27,
+      "partitions": [
+        "order_date=2026-12-01",
+        "order_date=2026-12-02",
+        "order_date=2026-12-03",
+        "order_date=2026-12-04",
+        "order_date=2026-12-05",
+        "order_date=2026-12-06",
+        "order_date=2026-12-07",
+        "order_date=2026-12-08",
+        "order_date=2026-12-09",
+        "order_date=2026-12-10",
+        "order_date=2026-12-11",
+        "order_date=2026-12-12",
+        "order_date=2026-12-13",
+        "order_date=2026-12-14",
+        "order_date=2026-12-15",
+        "order_date=2026-12-16",
+        "order_date=2026-12-17",
+        "order_date=2026-12-18",
+        "order_date=2026-12-19",
+        "order_date=2026-12-20",
+        "order_date=2026-12-21",
+        "order_date=2026-12-22",
+        "order_date=2026-12-23",
+        "order_date=2026-12-24",
+        "order_date=2026-12-25",
+        "order_date=2026-12-26",
+        "order_date=2026-12-27"
+      ],
+      "parquet_files": 27,
+      "row_count": 21274,
+      "total_bytes": 1655309,
+      "columns": [
+        {
+          "name": "order_id",
+          "type": "large_string"
+        },
+        {
+          "name": "customer_id",
+          "type": "large_string"
+        },
+        {
+          "name": "product_id",
+          "type": "large_string"
+        },
+        {
+          "name": "channel",
+          "type": "large_string"
+        },
+        {
+          "name": "order_timestamp",
+          "type": "large_string"
+        },
+        {
+          "name": "quantity",
+          "type": "int64"
+        },
+        {
+          "name": "unit_price",
+          "type": "double"
+        },
+        {
+          "name": "discount",
+          "type": "double"
+        },
+        {
+          "name": "gross_amount",
+          "type": "double"
+        },
+        {
+          "name": "net_amount",
+          "type": "double"
+        },
+        {
+          "name": "order_status",
+          "type": "large_string"
+        },
+        {
+          "name": "ingestion_time",
+          "type": "large_string"
+        },
+        {
+          "name": "run_id",
+          "type": "large_string"
+        },
+        {
+          "name": "row_hash",
+          "type": "large_string"
+        }
+      ],
+      "pii_plaintext_email_exposed": false,
+      "access_policy": "analytics_readonly: SELECT only; no raw/curated_restricted access"
+    },
+    "payments": {
+      "table_name": "payments",
+      "database": "metromart_curated_db",
+      "status": "REGISTERED",
+      "storage_format": "PARQUET",
+      "compression": "SNAPPY",
+      "location": "s3://metromart-datalake-dev-ap-south-1/curated/payments/",
+      "local_path": "C:\\Users\\khamu\\OneDrive\\Desktop\\MetroMart-AWS-Cloud-Data-Engineering-DAY-07\\data_lake\\curated\\payments",
+      "partition_keys": [
+        "payment_date"
+      ],
+      "partition_count": 28,
+      "partitions": [
+        "payment_date=2026-12-01",
+        "payment_date=2026-12-02",
+        "payment_date=2026-12-03",
+        "payment_date=2026-12-04",
+        "payment_date=2026-12-05",
+        "payment_date=2026-12-06",
+        "payment_date=2026-12-07",
+        "payment_date=2026-12-08",
+        "payment_date=2026-12-09",
+        "payment_date=2026-12-10",
+        "payment_date=2026-12-11",
+        "payment_date=2026-12-12",
+        "payment_date=2026-12-13",
+        "payment_date=2026-12-14",
+        "payment_date=2026-12-15",
+        "payment_date=2026-12-16",
+        "payment_date=2026-12-17",
+        "payment_date=2026-12-18",
+        "payment_date=2026-12-19",
+        "payment_date=2026-12-20",
+        "payment_date=2026-12-21",
+        "payment_date=2026-12-22",
+        "payment_date=2026-12-23",
+        "payment_date=2026-12-24",
+        "payment_date=2026-12-25",
+        "payment_date=2026-12-26",
+        "payment_date=2026-12-27",
+        "payment_date=2026-12-28"
+      ],
+      "parquet_files": 28,
+      "row_count": 20696,
+      "total_bytes": 1189608,
+      "columns": [
+        {
+          "name": "payment_id",
+          "type": "large_string"
+        },
+        {
+          "name": "order_id",
+          "type": "large_string"
+        },
+        {
+          "name": "payment_timestamp",
+          "type": "large_string"
+        },
+        {
+          "name": "payment_amount",
+          "type": "double"
+        },
+        {
+          "name": "payment_status",
+          "type": "large_string"
+        },
+        {
+          "name": "payment_method",
+          "type": "large_string"
+        },
+        {
+          "name": "status_priority",
+          "type": "int64"
+        },
+        {
+          "name": "ingestion_time",
+          "type": "large_string"
+        },
+        {
+          "name": "run_id",
+          "type": "large_string"
+        },
+        {
+          "name": "row_hash",
+          "type": "large_string"
+        }
+      ],
+      "pii_plaintext_email_exposed": false,
+      "access_policy": "analytics_readonly: SELECT only; no raw/curated_restricted access"
+    },
+    "inventory_events": {
+      "table_name": "inventory_events",
+      "database": "metromart_curated_db",
+      "status": "REGISTERED",
+      "storage_format": "PARQUET",
+      "compression": "SNAPPY",
+      "location": "s3://metromart-datalake-dev-ap-south-1/curated/inventory_events/",
+      "local_path": "C:\\Users\\khamu\\OneDrive\\Desktop\\MetroMart-AWS-Cloud-Data-Engineering-DAY-07\\data_lake\\curated\\inventory_events",
+      "partition_keys": [
+        "event_date"
+      ],
+      "partition_count": 27,
+      "partitions": [
+        "event_date=2026-12-01",
+        "event_date=2026-12-02",
+        "event_date=2026-12-03",
+        "event_date=2026-12-04",
+        "event_date=2026-12-05",
+        "event_date=2026-12-06",
+        "event_date=2026-12-07",
+        "event_date=2026-12-08",
+        "event_date=2026-12-09",
+        "event_date=2026-12-10",
+        "event_date=2026-12-11",
+        "event_date=2026-12-12",
+        "event_date=2026-12-13",
+        "event_date=2026-12-14",
+        "event_date=2026-12-15",
+        "event_date=2026-12-16",
+        "event_date=2026-12-17",
+        "event_date=2026-12-18",
+        "event_date=2026-12-19",
+        "event_date=2026-12-20",
+        "event_date=2026-12-21",
+        "event_date=2026-12-22",
+        "event_date=2026-12-23",
+        "event_date=2026-12-24",
+        "event_date=2026-12-25",
+        "event_date=2026-12-26",
+        "event_date=2026-12-27"
+      ],
+      "parquet_files": 27,
+      "row_count": 6000,
+      "total_bytes": 404716,
+      "columns": [
+        {
+          "name": "event_id",
+          "type": "large_string"
+        },
+        {
+          "name": "product_id",
+          "type": "large_string"
+        },
+        {
+          "name": "event_timestamp",
+          "type": "large_string"
+        },
+        {
+          "name": "location_id",
+          "type": "large_string"
+        },
+        {
+          "name": "stock_change",
+          "type": "int64"
+        },
+        {
+          "name": "event_type",
+          "type": "large_string"
+        },
+        {
+          "name": "ingestion_time",
+          "type": "large_string"
+        },
+        {
+          "name": "run_id",
+          "type": "large_string"
+        },
+        {
+          "name": "row_hash",
+          "type": "large_string"
+        }
+      ],
+      "pii_plaintext_email_exposed": false,
+      "access_policy": "analytics_readonly: SELECT only; no raw/curated_restricted access"
+    },
+    "delivery_events": {
+      "table_name": "delivery_events",
+      "database": "metromart_curated_db",
+      "status": "REGISTERED",
+      "storage_format": "PARQUET",
+      "compression": "SNAPPY",
+      "location": "s3://metromart-datalake-dev-ap-south-1/curated/delivery_events/",
+      "local_path": "C:\\Users\\khamu\\OneDrive\\Desktop\\MetroMart-AWS-Cloud-Data-Engineering-DAY-07\\data_lake\\curated\\delivery_events",
+      "partition_keys": [
+        "event_date"
+      ],
+      "partition_count": 28,
+      "partitions": [
+        "event_date=2026-12-01",
+        "event_date=2026-12-02",
+        "event_date=2026-12-03",
+        "event_date=2026-12-04",
+        "event_date=2026-12-05",
+        "event_date=2026-12-06",
+        "event_date=2026-12-07",
+        "event_date=2026-12-08",
+        "event_date=2026-12-09",
+        "event_date=2026-12-10",
+        "event_date=2026-12-11",
+        "event_date=2026-12-12",
+        "event_date=2026-12-13",
+        "event_date=2026-12-14",
+        "event_date=2026-12-15",
+        "event_date=2026-12-16",
+        "event_date=2026-12-17",
+        "event_date=2026-12-18",
+        "event_date=2026-12-19",
+        "event_date=2026-12-20",
+        "event_date=2026-12-21",
+        "event_date=2026-12-22",
+        "event_date=2026-12-23",
+        "event_date=2026-12-24",
+        "event_date=2026-12-25",
+        "event_date=2026-12-26",
+        "event_date=2026-12-27",
+        "event_date=2026-12-28"
+      ],
+      "parquet_files": 28,
+      "row_count": 18721,
+      "total_bytes": 922506,
+      "columns": [
+        {
+          "name": "event_id",
+          "type": "large_string"
+        },
+        {
+          "name": "order_id",
+          "type": "large_string"
+        },
+        {
+          "name": "event_timestamp",
+          "type": "large_string"
+        },
+        {
+          "name": "delivery_status",
+          "type": "large_string"
+        },
+        {
+          "name": "location_id",
+          "type": "large_string"
+        },
+        {
+          "name": "ingestion_time",
+          "type": "large_string"
+        },
+        {
+          "name": "run_id",
+          "type": "large_string"
+        },
+        {
+          "name": "row_hash",
+          "type": "large_string"
+        }
+      ],
+      "pii_plaintext_email_exposed": false,
+      "access_policy": "analytics_readonly: SELECT only; no raw/curated_restricted access"
+    },
+    "stream_events": {
+      "table_name": "stream_events",
+      "database": "metromart_curated_db",
+      "status": "REGISTERED",
+      "storage_format": "PARQUET",
+      "compression": "SNAPPY",
+      "location": "s3://metromart-datalake-dev-ap-south-1/curated/stream_events/",
+      "local_path": "C:\\Users\\khamu\\OneDrive\\Desktop\\MetroMart-AWS-Cloud-Data-Engineering-DAY-07\\data_lake\\curated\\stream_events",
+      "partition_keys": [
+        "event_date"
+      ],
+      "partition_count": 11,
+      "partitions": [
+        "event_date=2026-12-17",
+        "event_date=2026-12-18",
+        "event_date=2026-12-19",
+        "event_date=2026-12-20",
+        "event_date=2026-12-21",
+        "event_date=2026-12-22",
+        "event_date=2026-12-23",
+        "event_date=2026-12-24",
+        "event_date=2026-12-25",
+        "event_date=2026-12-26",
+        "event_date=2026-12-27"
+      ],
+      "parquet_files": 11,
+      "row_count": 5903,
+      "total_bytes": 510529,
+      "columns": [
+        {
+          "name": "event_id",
+          "type": "large_string"
+        },
+        {
+          "name": "event_type",
+          "type": "large_string"
+        },
+        {
+          "name": "event_time",
+          "type": "large_string"
+        },
+        {
+          "name": "ingestion_time",
+          "type": "large_string"
+        },
+        {
+          "name": "ingest_lag_seconds",
+          "type": "double"
+        },
+        {
+          "name": "is_late_event",
+          "type": "bool"
+        },
+        {
+          "name": "late_policy",
+          "type": "large_string"
+        },
+        {
+          "name": "shard_id",
+          "type": "large_string"
+        },
+        {
+          "name": "sequence_number",
+          "type": "large_string"
+        },
+        {
+          "name": "run_id",
+          "type": "large_string"
+        },
+        {
+          "name": "payload_json",
+          "type": "large_string"
+        },
+        {
+          "name": "payload_order_id",
+          "type": "large_string"
+        },
+        {
+          "name": "payload_product_id",
+          "type": "large_string"
+        },
+        {
+          "name": "payload_amount",
+          "type": "double"
+        },
+        {
+          "name": "payload_channel",
+          "type": "large_string"
+        },
+        {
+          "name": "payload_city",
+          "type": "large_string"
+        },
+        {
+          "name": "payload_stock_change",
+          "type": "double"
+        },
+        {
+          "name": "payload_delivery_status",
+          "type": "large_string"
+        }
+      ],
+      "pii_plaintext_email_exposed": false,
+      "access_policy": "analytics_readonly: SELECT only; no raw/curated_restricted access"
+    },
+    "customer_master": {
+      "table_name": "customer_master",
+      "database": "metromart_curated_db",
+      "status": "REGISTERED",
+      "storage_format": "PARQUET",
+      "compression": "SNAPPY",
+      "location": "s3://metromart-datalake-dev-ap-south-1/curated/customer_master/",
+      "local_path": "C:\\Users\\khamu\\OneDrive\\Desktop\\MetroMart-AWS-Cloud-Data-Engineering-DAY-07\\data_lake\\curated\\customer_master",
+      "partition_keys": [],
+      "partition_count": 0,
+      "partitions": [],
+      "parquet_files": 1,
+      "row_count": 2500,
+      "total_bytes": 236697,
+      "columns": [
+        {
+          "name": "customer_id",
+          "type": "large_string"
+        },
+        {
+          "name": "city",
+          "type": "large_string"
+        },
+        {
+          "name": "customer_segment",
+          "type": "large_string"
+        },
+        {
+          "name": "email_masked",
+          "type": "large_string"
+        },
+        {
+          "name": "email_hash",
+          "type": "large_string"
+        },
+        {
+          "name": "ingestion_time",
+          "type": "large_string"
+        },
+        {
+          "name": "run_id",
+          "type": "large_string"
+        },
+        {
+          "name": "row_hash",
+          "type": "large_string"
+        }
+      ],
+      "pii_plaintext_email_exposed": false,
+      "access_policy": "analytics_readonly: SELECT only; no raw/curated_restricted access"
+    }
+  }
+}

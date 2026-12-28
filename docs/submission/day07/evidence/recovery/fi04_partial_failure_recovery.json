@@ -1,0 +1,17 @@
+{
+  "test_id": "FI-04",
+  "name": "Partial Failure and Recovery",
+  "passed": true,
+  "evidence": {
+    "initial_run_status": "FAILED",
+    "failed_stage": "etl_transform",
+    "raw_files_preserved_after_failure": 6,
+    "curated_parquet_after_failure": 0,
+    "recovered_run_status": "RECOVERED_SUCCEEDED",
+    "baseline_unique_orders": 283,
+    "recovered_unique_orders": 283,
+    "baseline_net_sales": 4581678.33,
+    "recovered_net_sales": 4581678.33,
+    "exact_totals_match": true
+  }
+}

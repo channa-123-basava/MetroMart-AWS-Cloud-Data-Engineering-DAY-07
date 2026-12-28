@@ -1,0 +1,7 @@
+source,run_count,latest_run_at,total_input_records,total_accepted_records,total_rejected_records,total_duplicate_records,total_late_events,rejection_rate_pct
+customer_master,1,2026-12-28T08:41:05.885624+00:00,2502.0,2500.0,1.0,1.0,0.0,0.04
+delivery_events,1,2026-12-28T08:41:05.885624+00:00,18752.0,18721.0,1.0,30.0,0.0,0.0053
+inventory_events,1,2026-12-28T08:41:05.885624+00:00,6027.0,6000.0,2.0,25.0,0.0,0.0332
+orders,1,2026-12-28T08:41:05.885624+00:00,22000.0,21274.0,176.0,550.0,0.0,0.8
+payments,1,2026-12-28T08:41:05.885624+00:00,20778.0,20696.0,2.0,80.0,0.0,0.0096
+stream_events,1,2026-12-28T08:41:05.885624+00:00,6000.0,5903.0,7.0,90.0,293.0,0.1167

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>MetroMart Day 07 Data Lake Analytics Dashboard</title>
+<style>
+  body { font-family: system-ui, -apple-system, sans-serif; margin: 24px; background: #f6f8fa; color: #1f2328; }
+  h1, h2 { color: #0969da; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin: 16px 0; }
+  .card { background: #fff; border: 1px solid #d0d7de; border-radius: 8px; padding: 14px; }
+  .card .label { font-size: 12px; color: #57606a; }
+  .card .val { font-size: 22px; font-weight: 700; margin-top: 4px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(460px, 1fr)); gap: 16px; margin-top: 16px; }
+  .panel { background: #fff; border: 1px solid #d0d7de; border-radius: 8px; padding: 16px; }
+  img { max-width: 100%; height: auto; border-radius: 4px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { border-bottom: 1px solid #d0d7de; padding: 6px 8px; text-align: left; }
+  th { background: #f0f3f6; }
+</style>
+</head>
+<body>
+  <h1>MetroMart Day 07 – Analytics &amp; Governance Dashboard</h1>
+  <p>Run ID: <code>m1to4_20261228T084033Z_b34762</code> | Engine: <code>duckdb_athena_equivalent</code> | Plaintext Email Exposed: <strong>False</strong></p>
+  <div class="cards">
+    <div class="card"><div class="label">Unique Curated Orders</div><div class="val">21,274</div></div>
+    <div class="card"><div class="label">Total Net Sales</div><div class="val">INR 345,748,998</div></div>
+    <div class="card"><div class="label">Curated Stream Events</div><div class="val">5,903</div></div>
+    <div class="card"><div class="label">Rejected Rate</div><div class="val">0.25%</div></div>
+    <div class="card"><div class="label">Scan Reduction (Pruned)</div><div class="val">95.77%</div></div>
+    <div class="card"><div class="label">Ingestion Latency</div><div class="val">1.67s</div></div>
+  </div>
+  <div class="grid">
+    <div class="panel"><h2>Daily Net Sales by Channel</h2><img src="charts/01_daily_sales_by_channel.png" alt="Daily sales"></div>
+    <div class="panel"><h2>Top 10 Products</h2><img src="charts/02_top_10_products.png" alt="Top 10 products"></div>
+    <div class="panel"><h2>Payment Reconciliation</h2><img src="charts/03_payment_reconciliation.png" alt="Reconciliation"></div>
+    <div class="panel"><h2>Data Quality Summary</h2><img src="charts/04_data_quality_summary.png" alt="DQ summary"></div>
+  </div>
+  <div class="grid">
+    <div class="panel"><h2>Top 10 Products Table</h2><table><thead><tr><th>Product</th><th>Orders</th><th>Qty</th><th>Net Sales</th></tr></thead><tbody><tr><td>PROD-0061</td><td>259</td><td>574.0</td><td>INR 24,064,371.66</td></tr><tr><td>PROD-0007</td><td>271</td><td>607.0</td><td>INR 22,981,718.98</td></tr><tr><td>PROD-0073</td><td>239</td><td>572.0</td><td>INR 21,519,505.00</td></tr><tr><td>PROD-0037</td><td>237</td><td>593.0</td><td>INR 21,061,537.40</td></tr><tr><td>PROD-0019</td><td>240</td><td>562.0</td><td>INR 19,491,454.83</td></tr><tr><td>PROD-0025</td><td>218</td><td>472.0</td><td>INR 19,199,594.80</td></tr><tr><td>PROD-0031</td><td>215</td><td>496.0</td><td>INR 16,957,836.03</td></tr><tr><td>PROD-0049</td><td>258</td><td>606.0</td><td>INR 16,667,667.48</td></tr><tr><td>PROD-0055</td><td>256</td><td>549.0</td><td>INR 15,423,935.41</td></tr><tr><td>PROD-0001</td><td>243</td><td>534.0</td><td>INR 14,980,241.79</td></tr></tbody></table></div>
+    <div class="panel"><h2>Payment Reconciliation Table</h2><table><thead><tr><th>Status</th><th>Count</th><th>Order Amt</th><th>Payment Amt</th></tr></thead><tbody><tr><td>MATCHED</td><td>20,224</td><td>INR 327,436,476.99</td><td>INR 327,436,476.99</td></tr><tr><td>UNPAID_ORDER</td><td>638</td><td>INR 11,407,685.04</td><td>INR 0.00</td></tr><tr><td>AMOUNT_MISMATCH</td><td>412</td><td>INR 6,904,836.46</td><td>INR 6,877,814.22</td></tr><tr><td>UNMATCHED_PAYMENT</td><td>60</td><td>INR 0.00</td><td>INR 119,390.30</td></tr></tbody></table></div>
+  </div>
+</body>
+</html>

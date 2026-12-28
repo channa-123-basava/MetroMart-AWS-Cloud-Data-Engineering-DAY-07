@@ -1,0 +1,13 @@
+%% Diagram 02: S3 Data Lake Zones, Partitions & IAM Boundaries
+flowchart TB
+    subgraph S3["Amazon S3: metromart-datalake-dev-ap-south-1 (Local: data_lake/) | KMS | Versioned | Public Access Blocked"]
+        RAW["raw/ (Immutable, IA 30d -> Glacier 90d -> Exp 365d)\nsource=<s>/ingest_date=YYYY-MM-DD/run_id=<id>/<ts>_<file>"]
+        QUAR["quarantine/ (Exp 90d)\nsource=<s>/ingest_date=YYYY-MM-DD/reason=<code>/"]
+        CUR["curated/ (Snappy Parquet, IA 90d)\norders|payments|inventory|delivery|stream daily parts + customer_master"]
+        META["metadata/\nmanifest.jsonl, ingestion_ledger.db, pipeline_runs.db, glue_catalog.json, dq_report.json"]
+        CKPT["checkpoints/\nstream_events_checkpoint.json (atomic .tmp -> replace)"]
+        ANA["analytics/ (athena-results/ Exp 14d)\nCSV outputs, analytics_report.md, dashboard.html, charts/"]
+    end
+    R1["ingestion_role: Put/Get raw, quar, meta, ckpt | DENY curated write & raw del"] -.-> RAW
+    R2["transformation_role: Get raw | R/W cur, quar, meta | DENY raw write/del"] -.-> CUR
+    R3["analytics_readonly: Get cur | Put athena-results | DENY raw/cur/quar write & raw/PII read"] -.-> ANA

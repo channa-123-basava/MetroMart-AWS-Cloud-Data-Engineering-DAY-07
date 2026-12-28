@@ -1,0 +1,17 @@
+{
+  "test_id": "FI-01",
+  "name": "Duplicate Delivery",
+  "passed": true,
+  "evidence": {
+    "run1_status": "SUCCEEDED",
+    "run2_status": "SUCCEEDED",
+    "run2_batch_duplicate_files": 5,
+    "run2_stream_accepted": 0,
+    "run1_unique_orders": 283,
+    "run2_unique_orders": 283,
+    "run1_net_sales": 4581678.33,
+    "run2_net_sales": 4581678.33,
+    "run1_stream_events": 133,
+    "run2_stream_events": 133
+  }
+}

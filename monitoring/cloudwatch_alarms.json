@@ -1,0 +1,53 @@
+{
+  "namespace": "MetroMart/DataLake",
+  "alarms": [
+    {
+      "AlarmName": "MetroMart-PipelineFailureAlarm",
+      "AlarmDescription": "Triggers when pipeline successful run percentage drops below 95%",
+      "Namespace": "MetroMart/DataLake",
+      "MetricName": "SuccessfulRunPercentage",
+      "Statistic": "Average",
+      "Period": 300,
+      "EvaluationPeriods": 1,
+      "Threshold": 95.0,
+      "ComparisonOperator": "LessThanThreshold",
+      "TreatMissingData": "breaching"
+    },
+    {
+      "AlarmName": "MetroMart-HighRejectionRateAlarm",
+      "AlarmDescription": "Triggers when rejected record rate exceeds 5%",
+      "Namespace": "MetroMart/DataLake",
+      "MetricName": "RejectedRecordRatePct",
+      "Statistic": "Maximum",
+      "Period": 300,
+      "EvaluationPeriods": 1,
+      "Threshold": 5.0,
+      "ComparisonOperator": "GreaterThanThreshold",
+      "TreatMissingData": "notBreaching"
+    },
+    {
+      "AlarmName": "MetroMart-IngestionLatencyAlarm",
+      "AlarmDescription": "Triggers when ingestion latency exceeds 120 seconds",
+      "Namespace": "MetroMart/DataLake",
+      "MetricName": "IngestionLatencySeconds",
+      "Statistic": "Maximum",
+      "Period": 300,
+      "EvaluationPeriods": 1,
+      "Threshold": 120.0,
+      "ComparisonOperator": "GreaterThanThreshold",
+      "TreatMissingData": "notBreaching"
+    },
+    {
+      "AlarmName": "MetroMart-FreshnessBreachAlarm",
+      "AlarmDescription": "Triggers when curated dataset freshness lag exceeds 24 hours",
+      "Namespace": "MetroMart/DataLake",
+      "MetricName": "FreshnessLagMinutes",
+      "Statistic": "Maximum",
+      "Period": 3600,
+      "EvaluationPeriods": 1,
+      "Threshold": 1440.0,
+      "ComparisonOperator": "GreaterThanThreshold",
+      "TreatMissingData": "breaching"
+    }
+  ]
+}

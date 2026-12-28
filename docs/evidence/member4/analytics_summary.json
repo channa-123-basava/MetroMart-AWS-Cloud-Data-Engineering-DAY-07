@@ -1,0 +1,365 @@
+{
+  "run_id": "m1to4_20261228T084033Z_b34762",
+  "engine": "duckdb_athena_equivalent",
+  "executed_at": "2026-12-28T08:41:09.992736+00:00",
+  "duration_seconds": 0.9713,
+  "views_loaded": [
+    "orders",
+    "payments",
+    "inventory_events",
+    "delivery_events",
+    "stream_events",
+    "customer_master"
+  ],
+  "query_count": 7,
+  "queries": {
+    "q01_daily_net_sales_by_channel_city": {
+      "row_count": 648,
+      "duration_seconds": 0.0899,
+      "csv_path": "C:\\Users\\khamu\\OneDrive\\Desktop\\MetroMart-AWS-Cloud-Data-Engineering-DAY-07\\data_lake\\analytics\\athena-results\\m1to4_20261228T084033Z_b34762\\q01_daily_net_sales_by_channel_city.csv",
+      "preview": [
+        {
+          "order_date": "2026-12-27",
+          "channel": "WEB",
+          "city": "Pune",
+          "order_count": 44,
+          "total_units": 93.0,
+          "gross_sales": 1264356.65,
+          "total_discount": 82381.78,
+          "net_sales": 1181974.87
+        },
+        {
+          "order_date": "2026-12-27",
+          "channel": "WEB",
+          "city": "Hyderabad",
+          "order_count": 65,
+          "total_units": 146.0,
+          "gross_sales": 1162305.58,
+          "total_discount": 46724.4,
+          "net_sales": 1115581.18
+        },
+        {
+          "order_date": "2026-12-27",
+          "channel": "MOBILE_APP",
+          "city": "Mumbai",
+          "order_count": 37,
+          "total_units": 88.0,
+          "gross_sales": 1152976.36,
+          "total_discount": 53446.47,
+          "net_sales": 1099529.89
+        },
+        {
+          "order_date": "2026-12-27",
+          "channel": "WEB",
+          "city": "Ahmedabad",
+          "order_count": 48,
+          "total_units": 136.0,
+          "gross_sales": 1064394.3,
+          "total_discount": 43019.31,
+          "net_sales": 1021374.99
+        },
+        {
+          "order_date": "2026-12-27",
+          "channel": "STORE",
+          "city": "Pune",
+          "order_count": 42,
+          "total_units": 96.0,
+          "gross_sales": 998740.4,
+          "total_discount": 16228.1,
+          "net_sales": 982512.3
+        }
+      ],
+      "pii_check_passed": true
+    },
+    "q02_top_10_products": {
+      "row_count": 10,
+      "duration_seconds": 0.0563,
+      "csv_path": "C:\\Users\\khamu\\OneDrive\\Desktop\\MetroMart-AWS-Cloud-Data-Engineering-DAY-07\\data_lake\\analytics\\athena-results\\m1to4_20261228T084033Z_b34762\\q02_top_10_products.csv",
+      "preview": [
+        {
+          "product_id": "PROD-0061",
+          "order_count": 259,
+          "total_quantity": 574.0,
+          "total_net_sales": 24064371.66,
+          "avg_unit_price": 44507.62
+        },
+        {
+          "product_id": "PROD-0007",
+          "order_count": 271,
+          "total_quantity": 607.0,
+          "total_net_sales": 22981718.98,
+          "avg_unit_price": 40185.74
+        },
+        {
+          "product_id": "PROD-0073",
+          "order_count": 239,
+          "total_quantity": 572.0,
+          "total_net_sales": 21519505.0,
+          "avg_unit_price": 39597.98
+        },
+        {
+          "product_id": "PROD-0037",
+          "order_count": 237,
+          "total_quantity": 593.0,
+          "total_net_sales": 21061537.4,
+          "avg_unit_price": 37479.59
+        },
+        {
+          "product_id": "PROD-0019",
+          "order_count": 240,
+          "total_quantity": 562.0,
+          "total_net_sales": 19491454.83,
+          "avg_unit_price": 36622.97
+        }
+      ],
+      "pii_check_passed": true
+    },
+    "q03_payment_order_reconciliation": {
+      "row_count": 4,
+      "duration_seconds": 0.0743,
+      "csv_path": "C:\\Users\\khamu\\OneDrive\\Desktop\\MetroMart-AWS-Cloud-Data-Engineering-DAY-07\\data_lake\\analytics\\athena-results\\m1to4_20261228T084033Z_b34762\\q03_payment_order_reconciliation.csv",
+      "preview": [
+        {
+          "reconciliation_status": "MATCHED",
+          "record_count": 20224,
+          "total_order_amount": 327436476.99,
+          "total_payment_amount": 327436476.99
+        },
+        {
+          "reconciliation_status": "UNPAID_ORDER",
+          "record_count": 638,
+          "total_order_amount": 11407685.04,
+          "total_payment_amount": 0.0
+        },
+        {
+          "reconciliation_status": "AMOUNT_MISMATCH",
+          "record_count": 412,
+          "total_order_amount": 6904836.46,
+          "total_payment_amount": 6877814.22
+        },
+        {
+          "reconciliation_status": "UNMATCHED_PAYMENT",
+          "record_count": 60,
+          "total_order_amount": 0.0,
+          "total_payment_amount": 119390.3
+        }
+      ],
+      "pii_check_passed": true
+    },
+    "q04_inventory_movement_by_product_location": {
+      "row_count": 100,
+      "duration_seconds": 0.0402,
+      "csv_path": "C:\\Users\\khamu\\OneDrive\\Desktop\\MetroMart-AWS-Cloud-Data-Engineering-DAY-07\\data_lake\\analytics\\athena-results\\m1to4_20261228T084033Z_b34762\\q04_inventory_movement_by_product_location.csv",
+      "preview": [
+        {
+          "product_id": "PROD-0052",
+          "location_id": "LOC-HYD-1",
+          "event_count": 8,
+          "units_in": 505.0,
+          "units_out": -16.0,
+          "net_stock_change": 489.0
+        },
+        {
+          "product_id": "PROD-0047",
+          "location_id": "LOC-PUN-2",
+          "event_count": 6,
+          "units_in": 485.0,
+          "units_out": -14.0,
+          "net_stock_change": 471.0
+        },
+        {
+          "product_id": "PROD-0039",
+          "location_id": "LOC-PUN-1",
+          "event_count": 9,
+          "units_in": 469.0,
+          "units_out": -13.0,
+          "net_stock_change": 456.0
+        },
+        {
+          "product_id": "PROD-0046",
+          "location_id": "LOC-BEN-1",
+          "event_count": 8,
+          "units_in": 466.0,
+          "units_out": -10.0,
+          "net_stock_change": 456.0
+        },
+        {
+          "product_id": "PROD-0034",
+          "location_id": "LOC-CHE-2",
+          "event_count": 5,
+          "units_in": 444.0,
+          "units_out": 0.0,
+          "net_stock_change": 444.0
+        }
+      ],
+      "pii_check_passed": true
+    },
+    "q05_delivery_status_ageing_missing": {
+      "row_count": 33,
+      "duration_seconds": 0.1275,
+      "csv_path": "C:\\Users\\khamu\\OneDrive\\Desktop\\MetroMart-AWS-Cloud-Data-Engineering-DAY-07\\data_lake\\analytics\\athena-results\\m1to4_20261228T084033Z_b34762\\q05_delivery_status_ageing_missing.csv",
+      "preview": [
+        {
+          "delivery_status": "DELIVERED",
+          "ageing_bucket": "0-24h",
+          "order_count": 5209,
+          "avg_ageing_hours": 6.43
+        },
+        {
+          "delivery_status": "NO_DELIVERY_EVENT",
+          "ageing_bucket": "MISSING_DELIVERY_EVENT",
+          "order_count": 2553,
+          "avg_ageing_hours": 325.96
+        },
+        {
+          "delivery_status": "DELIVERED",
+          "ageing_bucket": "25-72h",
+          "order_count": 2191,
+          "avg_ageing_hours": 56.89
+        },
+        {
+          "delivery_status": "IN_TRANSIT",
+          "ageing_bucket": "0-24h",
+          "order_count": 1674,
+          "avg_ageing_hours": 8.39
+        },
+        {
+          "delivery_status": "OUT_FOR_DELIVERY",
+          "ageing_bucket": "0-24h",
+          "order_count": 1189,
+          "avg_ageing_hours": 6.99
+        }
+      ],
+      "pii_check_passed": true
+    },
+    "q06_data_freshness_and_quality_summary": {
+      "row_count": 6,
+      "duration_seconds": 0.0209,
+      "csv_path": "C:\\Users\\khamu\\OneDrive\\Desktop\\MetroMart-AWS-Cloud-Data-Engineering-DAY-07\\data_lake\\analytics\\athena-results\\m1to4_20261228T084033Z_b34762\\q06_data_freshness_and_quality_summary.csv",
+      "preview": [
+        {
+          "source": "customer_master",
+          "run_count": 1,
+          "latest_run_at": "2026-12-28T08:41:05.885624+00:00",
+          "total_input_records": 2502.0,
+          "total_accepted_records": 2500.0,
+          "total_rejected_records": 1.0,
+          "total_duplicate_records": 1.0,
+          "total_late_events": 0.0,
+          "rejection_rate_pct": 0.04
+        },
+        {
+          "source": "delivery_events",
+          "run_count": 1,
+          "latest_run_at": "2026-12-28T08:41:05.885624+00:00",
+          "total_input_records": 18752.0,
+          "total_accepted_records": 18721.0,
+          "total_rejected_records": 1.0,
+          "total_duplicate_records": 30.0,
+          "total_late_events": 0.0,
+          "rejection_rate_pct": 0.0053
+        },
+        {
+          "source": "inventory_events",
+          "run_count": 1,
+          "latest_run_at": "2026-12-28T08:41:05.885624+00:00",
+          "total_input_records": 6027.0,
+          "total_accepted_records": 6000.0,
+          "total_rejected_records": 2.0,
+          "total_duplicate_records": 25.0,
+          "total_late_events": 0.0,
+          "rejection_rate_pct": 0.0332
+        },
+        {
+          "source": "orders",
+          "run_count": 1,
+          "latest_run_at": "2026-12-28T08:41:05.885624+00:00",
+          "total_input_records": 22000.0,
+          "total_accepted_records": 21274.0,
+          "total_rejected_records": 176.0,
+          "total_duplicate_records": 550.0,
+          "total_late_events": 0.0,
+          "rejection_rate_pct": 0.8
+        },
+        {
+          "source": "payments",
+          "run_count": 1,
+          "latest_run_at": "2026-12-28T08:41:05.885624+00:00",
+          "total_input_records": 20778.0,
+          "total_accepted_records": 20696.0,
+          "total_rejected_records": 2.0,
+          "total_duplicate_records": 80.0,
+          "total_late_events": 0.0,
+          "rejection_rate_pct": 0.0096
+        }
+      ],
+      "pii_check_passed": true
+    },
+    "q07_rolling_5min_event_window": {
+      "row_count": 50,
+      "duration_seconds": 0.0359,
+      "csv_path": "C:\\Users\\khamu\\OneDrive\\Desktop\\MetroMart-AWS-Cloud-Data-Engineering-DAY-07\\data_lake\\analytics\\athena-results\\m1to4_20261228T084033Z_b34762\\q07_rolling_5min_event_window.csv",
+      "preview": [
+        {
+          "window_start": "2026-12-27 23:55:00",
+          "event_count": 5,
+          "revenue_event_count": 1.0,
+          "window_total_amount": 7202.77,
+          "late_events_in_window": 0.0
+        },
+        {
+          "window_start": "2026-12-27 23:50:00",
+          "event_count": 3,
+          "revenue_event_count": 3.0,
+          "window_total_amount": 17220.04,
+          "late_events_in_window": 0.0
+        },
+        {
+          "window_start": "2026-12-27 23:45:00",
+          "event_count": 7,
+          "revenue_event_count": 0.0,
+          "window_total_amount": 0.0,
+          "late_events_in_window": 0.0
+        },
+        {
+          "window_start": "2026-12-27 23:40:00",
+          "event_count": 7,
+          "revenue_event_count": 3.0,
+          "window_total_amount": 4293.44,
+          "late_events_in_window": 0.0
+        },
+        {
+          "window_start": "2026-12-27 23:35:00",
+          "event_count": 2,
+          "revenue_event_count": 1.0,
+          "window_total_amount": 10068.53,
+          "late_events_in_window": 0.0
+        }
+      ],
+      "pii_check_passed": true
+    }
+  },
+  "kpis": {
+    "unique_orders": 21274,
+    "total_gross_sales": 365756795.51,
+    "total_net_sales": 345748998.49,
+    "total_discount": 20007797.02,
+    "min_order_date": "2026-12-01",
+    "max_order_date": "2026-12-27",
+    "stream_events_curated": 5903,
+    "stream_late_events": 293,
+    "customer_plaintext_email_present": false
+  },
+  "cost_optimization": {
+    "raw_orders_csv_bytes": 1879846,
+    "curated_orders_parquet_bytes": 1655309,
+    "single_day_partition_parquet_bytes": 79543,
+    "parquet_file_count": 27,
+    "all_raw_zone_bytes": 6422570,
+    "all_curated_parquet_bytes": 4919365,
+    "compression_scan_reduction_pct": 11.94,
+    "partition_pruned_scan_reduction_pct": 95.77,
+    "est_cost_per_1000_queries_raw_csv_usd": 0.008549,
+    "est_cost_per_1000_queries_parquet_pruned_usd": 0.000362
+  }
+}

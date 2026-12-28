@@ -1,0 +1,17 @@
+{
+  "test_id": "FI-02",
+  "name": "Late-Arriving Event",
+  "passed": true,
+  "evidence": {
+    "watermark_before": "2026-12-27T23:39:53+00:00",
+    "watermark_after": "2026-12-27T23:39:53+00:00",
+    "watermark_preserved_no_regression": true,
+    "late_events_detected": 2,
+    "backfill_within_lookback": 1,
+    "beyond_lookback": 1,
+    "affected_historical_partitions": [
+      "event_date=2026-12-15",
+      "event_date=2026-12-24"
+    ]
+  }
+}

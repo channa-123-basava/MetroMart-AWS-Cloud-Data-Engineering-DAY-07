@@ -1,0 +1,71 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "AllowListCuratedPrefixOnly",
+      "Effect": "Allow",
+      "Action": ["s3:ListBucket", "s3:GetBucketLocation"],
+      "Resource": "arn:aws:s3:::metromart-datalake-dev-ap-south-1",
+      "Condition": {
+        "StringLike": {
+          "s3:prefix": ["curated/*", "analytics/*"]
+        }
+      }
+    },
+    {
+      "Sid": "AllowReadCuratedOnly",
+      "Effect": "Allow",
+      "Action": ["s3:GetObject"],
+      "Resource": "arn:aws:s3:::metromart-datalake-dev-ap-south-1/curated/*"
+    },
+    {
+      "Sid": "AllowWriteAthenaQueryResultsOnly",
+      "Effect": "Allow",
+      "Action": ["s3:PutObject", "s3:GetObject"],
+      "Resource": "arn:aws:s3:::metromart-datalake-dev-ap-south-1/analytics/athena-results/*"
+    },
+    {
+      "Sid": "ExplicitDenyWriteToRawQuarantineCurated",
+      "Effect": "Deny",
+      "Action": ["s3:PutObject", "s3:DeleteObject", "s3:DeleteObjectVersion"],
+      "Resource": [
+        "arn:aws:s3:::metromart-datalake-dev-ap-south-1/raw/*",
+        "arn:aws:s3:::metromart-datalake-dev-ap-south-1/quarantine/*",
+        "arn:aws:s3:::metromart-datalake-dev-ap-south-1/curated/*",
+        "arn:aws:s3:::metromart-datalake-dev-ap-south-1/metadata/*",
+        "arn:aws:s3:::metromart-datalake-dev-ap-south-1/checkpoints/*"
+      ]
+    },
+    {
+      "Sid": "ExplicitDenyReadRawAndRestrictedPII",
+      "Effect": "Deny",
+      "Action": ["s3:GetObject", "s3:GetObjectVersion"],
+      "Resource": [
+        "arn:aws:s3:::metromart-datalake-dev-ap-south-1/raw/*",
+        "arn:aws:s3:::metromart-datalake-dev-ap-south-1/curated_restricted/*"
+      ]
+    },
+    {
+      "Sid": "AllowReadOnlyGlueCatalog",
+      "Effect": "Allow",
+      "Action": ["glue:GetDatabase", "glue:GetDatabases", "glue:GetTable", "glue:GetTables", "glue:GetPartition", "glue:GetPartitions"],
+      "Resource": [
+        "arn:aws:glue:ap-south-1:ACCOUNT_ID_PLACEHOLDER:catalog",
+        "arn:aws:glue:ap-south-1:ACCOUNT_ID_PLACEHOLDER:database/metromart_curated_db",
+        "arn:aws:glue:ap-south-1:ACCOUNT_ID_PLACEHOLDER:table/metromart_curated_db/*"
+      ]
+    },
+    {
+      "Sid": "AllowAthenaQueryExecution",
+      "Effect": "Allow",
+      "Action": ["athena:StartQueryExecution", "athena:GetQueryExecution", "athena:GetQueryResults", "athena:StopQueryExecution"],
+      "Resource": "arn:aws:athena:ap-south-1:ACCOUNT_ID_PLACEHOLDER:workgroup/metromart-analytics"
+    },
+    {
+      "Sid": "AllowKMSDecryptOnly",
+      "Effect": "Allow",
+      "Action": ["kms:Decrypt", "kms:DescribeKey"],
+      "Resource": "arn:aws:kms:ap-south-1:ACCOUNT_ID_PLACEHOLDER:key/KMS_KEY_ID_PLACEHOLDER"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "run_id": "m1to4_20261228T084033Z_b34762",
+  "file_name": "stream_events.json",
+  "sha256": "2d53646f5c05dff602f8fb1acbe4ccbceb9fe0d4e0a3ab3a97cd3c2938978855",
+  "status": "LANDED",
+  "is_duplicate_delivery": false,
+  "raw_key": "raw/source=stream_events/ingest_date=2026-12-28/run_id=m1to4_20261228T084033Z_b34762/20261228T084054121970Z_stream_events.json",
+  "staging_key": "metadata/stream_staging/ingest_date=2026-12-28/m1to4_20261228T084033Z_b34762_validated.jsonl",
+  "input_records": 6000,
+  "accepted_records": 5903,
+  "duplicate_records": 90,
+  "quarantined_records": 7,
+  "quarantine_reasons": {
+    "MALFORMED_JSON": 3,
+    "MISSING_EVENT_ID": 1,
+    "INVALID_EVENT_TIME": 1,
+    "UNKNOWN_EVENT_TYPE": 1,
+    "MISSING_OR_INVALID_PAYLOAD": 1
+  },
+  "late_events": 293,
+  "late_backfill_eligible": 125,
+  "late_beyond_lookback": 168,
+  "high_watermark": "2026-12-27T23:57:20+00:00",
+  "checkpoint": {
+    "shard_id": "shardId-000000000000",
+    "last_sequence_number": 6000,
+    "file_offsets": {
+      "2d53646f5c05dff602f8fb1acbe4ccbceb9fe0d4e0a3ab3a97cd3c2938978855": 6000
+    },
+    "last_run_id": "m1to4_20261228T084033Z_b34762",
+    "last_watermark": "2026-12-27T23:57:20+00:00",
+    "updated_at": "2026-12-28T08:40:54.987711+00:00"
+  },
+  "duration_seconds": 0.947
+}

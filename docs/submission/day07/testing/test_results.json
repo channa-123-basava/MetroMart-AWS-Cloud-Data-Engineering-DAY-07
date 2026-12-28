@@ -1,0 +1,283 @@
+{
+  "generated_at": "2026-12-28T09:46:09.311629+00:00",
+  "mode": "LOCAL_SIMULATION",
+  "author": "MOHAMMAD SIDDIQ SHAIK (Member 5 - Orchestration & QA Engineer)",
+  "branch": "day07/siddiq",
+  "pytest_summary": "25 passed in 145.39s (committed log) / 25 passed in 105.96s (IDE screenshot)",
+  "failure_injection_summary": "6/6 passed (all_passed=True)",
+  "total_test_cases": 27,
+  "passed": 27,
+  "failed": 0,
+  "test_cases": [
+    {
+      "test_id": "TC-01",
+      "category": "Integration",
+      "scenario": "test_members_1_to_4_end_to_end_and_replay_idempotency",
+      "procedure": "Run M1\u2013M4 full flow twice with identical sources.",
+      "expected_result": "Zero duplicates; identical order count & net sales.",
+      "actual_result": "Pytest reported PASSED (tests/test_integration_m1_to_m4.py::test_members_1_to_4_end_to_end_and_replay_idempotency)",
+      "status": "PASS",
+      "evidence_reference": "testing/pytest_execution_log.txt | evidence/failure_injection/ide_pytest_25_passed.png"
+    },
+    {
+      "test_id": "TC-02",
+      "category": "Unit (M1)",
+      "scenario": "test_zone_layout_created",
+      "procedure": "Instantiate LocalS3Lake in temp dir.",
+      "expected_result": "All 6 lake zones created separately.",
+      "actual_result": "Pytest reported PASSED (tests/test_member1_storage_security.py::test_zone_layout_created)",
+      "status": "PASS",
+      "evidence_reference": "testing/pytest_execution_log.txt | evidence/failure_injection/ide_pytest_25_passed.png"
+    },
+    {
+      "test_id": "TC-03",
+      "category": "Unit (M1)",
+      "scenario": "test_raw_zone_immutability_and_manifest",
+      "procedure": "Write same raw/ key twice.",
+      "expected_result": "First succeeds w/ KMS & SHA-256; second raises FileExistsError.",
+      "actual_result": "Pytest reported PASSED (tests/test_member1_storage_security.py::test_raw_zone_immutability_and_manifest)",
+      "status": "PASS",
+      "evidence_reference": "testing/pytest_execution_log.txt | evidence/failure_injection/ide_pytest_25_passed.png"
+    },
+    {
+      "test_id": "TC-04",
+      "category": "Unit (M1)",
+      "scenario": "test_versioning_archives_non_raw_overwrites",
+      "procedure": "Overwrite mutable metadata key.",
+      "expected_result": "previous_version_id recorded and archived.",
+      "actual_result": "Pytest reported PASSED (tests/test_member1_storage_security.py::test_versioning_archives_non_raw_overwrites)",
+      "status": "PASS",
+      "evidence_reference": "testing/pytest_execution_log.txt | evidence/failure_injection/ide_pytest_25_passed.png"
+    },
+    {
+      "test_id": "TC-05",
+      "category": "Security (M1)",
+      "scenario": "test_analytics_role_denied_write_to_raw_and_read_raw",
+      "procedure": "analytics_readonly Put/Get/Delete on raw/.",
+      "expected_result": "All 3 raise PermissionDeniedError.",
+      "actual_result": "Pytest reported PASSED (tests/test_member1_storage_security.py::test_analytics_role_denied_write_to_raw_and_read_raw)",
+      "status": "PASS",
+      "evidence_reference": "testing/pytest_execution_log.txt | evidence/failure_injection/ide_pytest_25_passed.png"
+    },
+    {
+      "test_id": "TC-06",
+      "category": "Security (M1)",
+      "scenario": "test_iam_simulator_transport_and_encryption_denies",
+      "procedure": "Evaluate HTTP & unencrypted PutObject.",
+      "expected_result": "Both explicitly DENIED; curated read ALLOWED.",
+      "actual_result": "Pytest reported PASSED (tests/test_member1_storage_security.py::test_iam_simulator_transport_and_encryption_denies)",
+      "status": "PASS",
+      "evidence_reference": "testing/pytest_execution_log.txt | evidence/failure_injection/ide_pytest_25_passed.png"
+    },
+    {
+      "test_id": "TC-07",
+      "category": "Security (M1)",
+      "scenario": "test_security_audit_passes",
+      "procedure": "Run 12-case IAM & JSON policy audit.",
+      "expected_result": "status == PASS; all 6 JSON policies valid.",
+      "actual_result": "Pytest reported PASSED (tests/test_member1_storage_security.py::test_security_audit_passes)",
+      "status": "PASS",
+      "evidence_reference": "testing/pytest_execution_log.txt | evidence/failure_injection/ide_pytest_25_passed.png"
+    },
+    {
+      "test_id": "TC-08",
+      "category": "Unit (M2)",
+      "scenario": "test_batch_ingestion_lands_all_five_sources_and_skips_exact_replay",
+      "procedure": "Ingest 5 CSVs twice.",
+      "expected_result": "Run 1: 5 landed; Run 2: 5 DUPLICATE_SKIPPED.",
+      "actual_result": "Pytest reported PASSED (tests/test_member2_ingestion.py::test_batch_ingestion_lands_all_five_sources_and_skips_exact_replay)",
+      "status": "PASS",
+      "evidence_reference": "testing/pytest_execution_log.txt | evidence/failure_injection/ide_pytest_25_passed.png"
+    },
+    {
+      "test_id": "TC-09",
+      "category": "Unit (M2)",
+      "scenario": "test_batch_ingestion_quarantines_schema_drift",
+      "procedure": "Rename unit_price -> price_amt.",
+      "expected_result": "Status QUARANTINED_SCHEMA_DRIFT; file in quarantine/.",
+      "actual_result": "Pytest reported PASSED (tests/test_member2_ingestion.py::test_batch_ingestion_quarantines_schema_drift)",
+      "status": "PASS",
+      "evidence_reference": "testing/pytest_execution_log.txt | evidence/failure_injection/ide_pytest_25_passed.png"
+    },
+    {
+      "test_id": "TC-10",
+      "category": "Unit (M2)",
+      "scenario": "test_stream_ingestion_quarantines_bad_json_and_deduplicates_events",
+      "procedure": "Ingest dirty NDJSON stream.",
+      "expected_result": "Bad JSON/fields quarantined; dups dropped; checkpoint saved.",
+      "actual_result": "Pytest reported PASSED (tests/test_member2_ingestion.py::test_stream_ingestion_quarantines_bad_json_and_deduplicates_events)",
+      "status": "PASS",
+      "evidence_reference": "testing/pytest_execution_log.txt | evidence/failure_injection/ide_pytest_25_passed.png"
+    },
+    {
+      "test_id": "TC-11",
+      "category": "Unit (M3)",
+      "scenario": "test_timestamp_parsing_and_email_masking",
+      "procedure": "Parse 4 timestamp formats & mask email.",
+      "expected_result": "All valid parsed UTC; invalid -> None; masked & hashed.",
+      "actual_result": "Pytest reported PASSED (tests/test_member3_etl_quality.py::test_timestamp_parsing_and_email_masking)",
+      "status": "PASS",
+      "evidence_reference": "testing/pytest_execution_log.txt | evidence/failure_injection/ide_pytest_25_passed.png"
+    },
+    {
+      "test_id": "TC-12",
+      "category": "Data Quality (M3)",
+      "scenario": "test_etl_reconciles_counts_masks_pii_and_writes_parquet",
+      "procedure": "Run local ETL on small dirty dataset.",
+      "expected_result": "Counts reconcile; email stripped; Parquet readable; math exact.",
+      "actual_result": "Pytest reported PASSED (tests/test_member3_etl_quality.py::test_etl_reconciles_counts_masks_pii_and_writes_parquet)",
+      "status": "PASS",
+      "evidence_reference": "testing/pytest_execution_log.txt | evidence/failure_injection/ide_pytest_25_passed.png"
+    },
+    {
+      "test_id": "TC-13",
+      "category": "Data Quality (M3)",
+      "scenario": "test_deterministic_duplicate_winner_latest_timestamp_wins",
+      "procedure": "Feed two versions of ORD-100.",
+      "expected_result": "Latest timestamp DELIVERED row wins deterministically.",
+      "actual_result": "Pytest reported PASSED (tests/test_member3_etl_quality.py::test_deterministic_duplicate_winner_latest_timestamp_wins)",
+      "status": "PASS",
+      "evidence_reference": "testing/pytest_execution_log.txt | evidence/failure_injection/ide_pytest_25_passed.png"
+    },
+    {
+      "test_id": "TC-14",
+      "category": "Integration (M4)",
+      "scenario": "test_catalog_queries_monitoring_and_dashboard",
+      "procedure": "Register catalog, run 7 SQL, alarms & charts.",
+      "expected_result": "6/6 tables; 7/7 queries PII-clean; 4 alarms; HTML/PNGs exist.",
+      "actual_result": "Pytest reported PASSED (tests/test_member4_analytics_catalog.py::test_catalog_queries_monitoring_and_dashboard)",
+      "status": "PASS",
+      "evidence_reference": "testing/pytest_execution_log.txt | evidence/failure_injection/ide_pytest_25_passed.png"
+    },
+    {
+      "test_id": "TC-15",
+      "category": "Failure-Inj (M5)",
+      "scenario": "test_fi01_duplicate_delivery",
+      "procedure": "Replay identical 5 CSVs + stream JSON.",
+      "expected_result": "batch_dup=5, stream_acc=0; totals identical.",
+      "actual_result": "Pytest reported PASSED (tests/test_member5_failure_injection.py::test_fi01_duplicate_delivery)",
+      "status": "PASS",
+      "evidence_reference": "testing/pytest_execution_log.txt | evidence/failure_injection/ide_pytest_25_passed.png"
+    },
+    {
+      "test_id": "TC-16",
+      "category": "Failure-Inj (M5)",
+      "scenario": "test_fi02_late_arriving_event",
+      "procedure": "Inject 3d-late & 12d-late events.",
+      "expected_result": "WM unchanged; 1 backfill + 1 beyond; 2 hist. partitions.",
+      "actual_result": "Pytest reported PASSED (tests/test_member5_failure_injection.py::test_fi02_late_arriving_event)",
+      "status": "PASS",
+      "evidence_reference": "testing/pytest_execution_log.txt | evidence/failure_injection/ide_pytest_25_passed.png"
+    },
+    {
+      "test_id": "TC-17",
+      "category": "Failure-Inj (M5)",
+      "scenario": "test_fi03_schema_drift",
+      "procedure": "Breaking rename + additive columns.",
+      "expected_result": "Breaking quarantined; additive BACKWARD_COMPATIBLE_ADDITION.",
+      "actual_result": "Pytest reported PASSED (tests/test_member5_failure_injection.py::test_fi03_schema_drift)",
+      "status": "PASS",
+      "evidence_reference": "testing/pytest_execution_log.txt | evidence/failure_injection/ide_pytest_25_passed.png"
+    },
+    {
+      "test_id": "TC-18",
+      "category": "Failure-Inj (M5)",
+      "scenario": "test_fi04_partial_failure_and_recovery",
+      "procedure": "Fail at etl_transform, then resume.",
+      "expected_result": "raw kept, curated=0 -> RECOVERED_SUCCEEDED matching baseline.",
+      "actual_result": "Pytest reported PASSED (tests/test_member5_failure_injection.py::test_fi04_partial_failure_and_recovery)",
+      "status": "PASS",
+      "evidence_reference": "testing/pytest_execution_log.txt | evidence/failure_injection/ide_pytest_25_passed.png"
+    },
+    {
+      "test_id": "TC-19",
+      "category": "Failure-Inj (M5)",
+      "scenario": "test_fi05_permission_denial",
+      "procedure": "analytics_readonly write/del/read raw & curated.",
+      "expected_result": "4 unauthorized ops DENIED; curated read ALLOWED.",
+      "actual_result": "Pytest reported PASSED (tests/test_member5_failure_injection.py::test_fi05_permission_denial)",
+      "status": "PASS",
+      "evidence_reference": "testing/pytest_execution_log.txt | evidence/failure_injection/ide_pytest_25_passed.png"
+    },
+    {
+      "test_id": "TC-20",
+      "category": "Failure-Inj (M5)",
+      "scenario": "test_fi06_bad_records",
+      "procedure": "Inject bad order & stream rows.",
+      "expected_result": "Orders 6=1+5 (INR 950); stream 5=1+4; reconciled.",
+      "actual_result": "Pytest reported PASSED (tests/test_member5_failure_injection.py::test_fi06_bad_records)",
+      "status": "PASS",
+      "evidence_reference": "testing/pytest_execution_log.txt | evidence/failure_injection/ide_pytest_25_passed.png"
+    },
+    {
+      "test_id": "TC-21",
+      "category": "Unit (M5)",
+      "scenario": "test_step_functions_asl_json_is_valid_and_complete",
+      "procedure": "Parse metromart_pipeline.asl.json.",
+      "expected_result": "18 states valid; all Next/Catch targets exist.",
+      "actual_result": "Pytest reported PASSED (tests/test_member5_orchestration.py::test_step_functions_asl_json_is_valid_and_complete)",
+      "status": "PASS",
+      "evidence_reference": "testing/pytest_execution_log.txt | evidence/failure_injection/ide_pytest_25_passed.png"
+    },
+    {
+      "test_id": "TC-22",
+      "category": "Unit (M5)",
+      "scenario": "test_failure_classifier_taxonomy",
+      "procedure": "Classify 5 exception classes.",
+      "expected_result": "Only TRANSIENT retryable; others False.",
+      "actual_result": "Pytest reported PASSED (tests/test_member5_orchestration.py::test_failure_classifier_taxonomy)",
+      "status": "PASS",
+      "evidence_reference": "testing/pytest_execution_log.txt | evidence/failure_injection/ide_pytest_25_passed.png"
+    },
+    {
+      "test_id": "TC-23",
+      "category": "Unit (M5)",
+      "scenario": "test_orchestrator_retries_transient_error_and_succeeds",
+      "procedure": "Inject TransientStageError on attempt 1.",
+      "expected_result": "Retries automatically; attempt 2 SUCCEEDED; retry_count=1.",
+      "actual_result": "Pytest reported PASSED (tests/test_member5_orchestration.py::test_orchestrator_retries_transient_error_and_succeeds)",
+      "status": "PASS",
+      "evidence_reference": "testing/pytest_execution_log.txt | evidence/failure_injection/ide_pytest_25_passed.png"
+    },
+    {
+      "test_id": "TC-24",
+      "category": "Unit (M5)",
+      "scenario": "test_quality_gate_fails_when_curated_outputs_missing",
+      "procedure": "Run pre-analytics gate on empty lake.",
+      "expected_result": "passed=False; curated_outputs_exist=False.",
+      "actual_result": "Pytest reported PASSED (tests/test_member5_orchestration.py::test_quality_gate_fails_when_curated_outputs_missing)",
+      "status": "PASS",
+      "evidence_reference": "testing/pytest_execution_log.txt | evidence/failure_injection/ide_pytest_25_passed.png"
+    },
+    {
+      "test_id": "TC-25",
+      "category": "Unit (M5)",
+      "scenario": "test_lambda_adapters_smoke",
+      "procedure": "Invoke Lambda wrapper adapters.",
+      "expected_result": "Returns run_id & error classification payload.",
+      "actual_result": "Pytest reported PASSED (tests/test_member5_orchestration.py::test_lambda_adapters_smoke)",
+      "status": "PASS",
+      "evidence_reference": "testing/pytest_execution_log.txt | evidence/failure_injection/ide_pytest_25_passed.png"
+    },
+    {
+      "test_id": "TC-26",
+      "category": "End-to-End (Full Scale)",
+      "scenario": "full_scale_e2e_run (mm_20261228T085917Z_cecfe7)",
+      "procedure": "python scripts/run_pipeline.py --fresh --export-evidence",
+      "expected_result": "11/11 stages SUCCEEDED; 76,059 reconciled; 0 email leaks; 0 alarms.",
+      "actual_result": "SUCCEEDED in 25.3075s; 75094+189+776=76059; EmailExposed=False",
+      "status": "PASS",
+      "evidence_reference": "evidence/end_to_end_execution/ide_e2e_pipeline_succeeded.png | evidence/member5_orchestration/e2e_execution_report_latest.json"
+    },
+    {
+      "test_id": "TC-27",
+      "category": "Live Recovery Demo",
+      "scenario": "demo_rec_01_fail_and_resume",
+      "procedure": "run_pipeline.py --fail-at-stage etl_transform -> --resume-run-id demo_rec_01",
+      "expected_result": "Run 1 FAILED at etl_transform; Run 2 skips 4 stages -> RECOVERED_SUCCEEDED.",
+      "actual_result": "Run 1 FAILED (10.2301s); Run 2 RECOVERED_SUCCEEDED (10.4618s, 76,059 reconciled, 0 duplicates).",
+      "status": "PASS",
+      "evidence_reference": "evidence/recovery/demo_rec_01_recovery_db_output.txt | evidence/recovery/fi04_partial_failure_recovery.json"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+digraph G {
+graph [bgcolor="white",pad=.3,ranksep=.5,label="MetroMart   /   Planned data flow in Sydney",labelloc=t,fontname="DejaVu Sans",fontsize=19]
+node [shape=box,style="rounded,filled",color="#22405a",fillcolor="#edf4fb",fontname="DejaVu Sans",margin=".2,.12"]
+edge [color="#345873",fontname="DejaVu Sans",fontsize=10]
+a[label="Ingestion role • Lambda"]
+b[label="raw/   |   original files"]
+c[label="Transformation role • Glue"]
+d[label="curated/   |   validated output",fillcolor="#d4f4e6"]
+e[label="quarantine/   |   rejected rows",fillcolor="#ffe7db"]
+f[label="Analytics role • read access"]
+a->b[label=" upload"]; b->c[label=" list and read"]; c->d; c->e; d->f[label=" read"]
+}

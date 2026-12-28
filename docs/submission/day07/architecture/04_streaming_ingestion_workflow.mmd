@@ -1,0 +1,11 @@
+%% Diagram 04: Streaming Ingestion Workflow (Member 2 - Kinesis Simulator)
+flowchart LR
+    A["stream_events.json\n(6,000 NDJSON)"] --> B["SHA-256 Check +\nImmutable raw/ Retain"]
+    B --> C["Validate JSON, ID,\nEvent Type, TS, Payload"]
+    C --> D{"Valid?"}
+    D -- "NO" --> Q["Quarantine by Reason\n(7 records)"]
+    D -- "YES" --> E{"event_id in\nseen_events?"}
+    E -- "YES (Dup)" --> X["Drop Duplicate\n(90 records)"]
+    E -- "NO (New)" --> W["Late-Event Policy\n(WM & 7d lookback: 293 late)"]
+    W --> S["metadata/stream_staging/\n+ Atomic SQLite Batch Txn"]
+    S --> K["Atomic Checkpoint\nstream_events_checkpoint.json"]

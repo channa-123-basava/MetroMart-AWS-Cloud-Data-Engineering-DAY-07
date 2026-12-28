@@ -1,0 +1,57 @@
+=== LOCAL SIMULATION: DuckDB (Athena-Equivalent) Query Output Previews ===
+
+--- q01_daily_net_sales_by_channel_city.csv (first 6 lines) ---
+order_date,channel,city,order_count,total_units,gross_sales,total_discount,net_sales
+2026-12-27,WEB,Pune,44,93.0,1264356.65,82381.78,1181974.87
+2026-12-27,WEB,Hyderabad,65,146.0,1162305.58,46724.4,1115581.18
+2026-12-27,MOBILE_APP,Mumbai,37,88.0,1152976.36,53446.47,1099529.89
+2026-12-27,WEB,Ahmedabad,48,136.0,1064394.3,43019.31,1021374.99
+2026-12-27,STORE,Pune,42,96.0,998740.4,16228.1,982512.3
+
+--- q02_top_10_products.csv (first 6 lines) ---
+product_id,order_count,total_quantity,total_net_sales,avg_unit_price
+PROD-0061,259,574.0,24064371.66,44507.62
+PROD-0007,271,607.0,22981718.98,40185.74
+PROD-0073,239,572.0,21519505.0,39597.98
+PROD-0037,237,593.0,21061537.4,37479.59
+PROD-0019,240,562.0,19491454.83,36622.97
+
+--- q03_payment_order_reconciliation.csv (first 6 lines) ---
+reconciliation_status,record_count,total_order_amount,total_payment_amount
+MATCHED,20224,327436476.99,327436476.99
+UNPAID_ORDER,638,11407685.04,0.0
+AMOUNT_MISMATCH,412,6904836.46,6877814.22
+UNMATCHED_PAYMENT,60,0.0,119390.3
+
+--- q04_inventory_movement_by_product_location.csv (first 6 lines) ---
+product_id,location_id,event_count,units_in,units_out,net_stock_change
+PROD-0052,LOC-HYD-1,8,505.0,-16.0,489.0
+PROD-0047,LOC-PUN-2,6,485.0,-14.0,471.0
+PROD-0039,LOC-PUN-1,9,469.0,-13.0,456.0
+PROD-0046,LOC-BEN-1,8,466.0,-10.0,456.0
+PROD-0034,LOC-CHE-2,5,444.0,0.0,444.0
+
+--- q05_delivery_status_ageing_missing.csv (first 6 lines) ---
+delivery_status,ageing_bucket,order_count,avg_ageing_hours
+DELIVERED,0-24h,5209,6.43
+NO_DELIVERY_EVENT,MISSING_DELIVERY_EVENT,2553,325.96
+DELIVERED,25-72h,2191,56.89
+IN_TRANSIT,0-24h,1674,8.39
+OUT_FOR_DELIVERY,0-24h,1189,6.99
+
+--- q06_data_freshness_and_quality_summary.csv (first 6 lines) ---
+source,run_count,latest_run_at,total_input_records,total_accepted_records,total_rejected_records,total_duplicate_records,total_late_events,rejection_rate_pct
+customer_master,1,2026-12-28T08:41:05.885624+00:00,2502.0,2500.0,1.0,1.0,0.0,0.04
+delivery_events,1,2026-12-28T08:41:05.885624+00:00,18752.0,18721.0,1.0,30.0,0.0,0.0053
+inventory_events,1,2026-12-28T08:41:05.885624+00:00,6027.0,6000.0,2.0,25.0,0.0,0.0332
+orders,1,2026-12-28T08:41:05.885624+00:00,22000.0,21274.0,176.0,550.0,0.0,0.8
+payments,1,2026-12-28T08:41:05.885624+00:00,20778.0,20696.0,2.0,80.0,0.0,0.0096
+
+--- q07_rolling_5min_event_window.csv (first 6 lines) ---
+window_start,event_count,revenue_event_count,window_total_amount,late_events_in_window
+2026-12-27 23:55:00,5,1.0,7202.77,0.0
+2026-12-27 23:50:00,3,3.0,17220.04,0.0
+2026-12-27 23:45:00,7,0.0,0.0,0.0
+2026-12-27 23:40:00,7,3.0,4293.44,0.0
+2026-12-27 23:35:00,2,1.0,10068.53,0.0
+

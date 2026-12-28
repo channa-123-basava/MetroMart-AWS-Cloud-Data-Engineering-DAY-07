@@ -1,0 +1,106 @@
+{
+  "run_id": "m1to4_20261228T084033Z_b34762",
+  "ingest_date": "2026-12-28",
+  "duration_seconds": 0.7258,
+  "total_input_rows": 70059,
+  "landed_files": 5,
+  "duplicate_files": 0,
+  "quarantined_files": 0,
+  "sources": {
+    "orders": {
+      "file_name": "orders_batch.csv",
+      "sha256": "67fa26262d6b56f3d9e41db75929889822d025cd2a7d10f61464ea9dc7e52617",
+      "row_count": 22000,
+      "size_bytes": 1879846,
+      "status": "LANDED",
+      "is_duplicate_delivery": false,
+      "raw_key": "raw/source=orders/ingest_date=2026-12-28/run_id=m1to4_20261228T084033Z_b34762/20261228T084053524505Z_orders_batch.csv",
+      "schema_check": {
+        "source": "orders",
+        "schema_version": "1.0",
+        "compatible": true,
+        "status": "CONFORMANT",
+        "missing_required": [],
+        "unexpected_columns": [],
+        "additive_optional": [],
+        "reason": "Schema matches data contract."
+      }
+    },
+    "payments": {
+      "file_name": "payments_batch.csv",
+      "sha256": "9d141218f351fb60afc15cb4dc81ba3839c58bc386f0c32a56e98dd5c469a8d2",
+      "row_count": 20778,
+      "size_bytes": 1364378,
+      "status": "LANDED",
+      "is_duplicate_delivery": false,
+      "raw_key": "raw/source=payments/ingest_date=2026-12-28/run_id=m1to4_20261228T084033Z_b34762/20261228T084053677763Z_payments_batch.csv",
+      "schema_check": {
+        "source": "payments",
+        "schema_version": "1.0",
+        "compatible": true,
+        "status": "CONFORMANT",
+        "missing_required": [],
+        "unexpected_columns": [],
+        "additive_optional": [],
+        "reason": "Schema matches data contract."
+      }
+    },
+    "inventory_events": {
+      "file_name": "inventory_events.csv",
+      "sha256": "bdb46638af84f038b1e1d5b4c4ff6567e784cf2a4a8feb1777676810dc03aa87",
+      "row_count": 6027,
+      "size_bytes": 383252,
+      "status": "LANDED",
+      "is_duplicate_delivery": false,
+      "raw_key": "raw/source=inventory_events/ingest_date=2026-12-28/run_id=m1to4_20261228T084033Z_b34762/20261228T084053782932Z_inventory_events.csv",
+      "schema_check": {
+        "source": "inventory_events",
+        "schema_version": "1.0",
+        "compatible": true,
+        "status": "CONFORMANT",
+        "missing_required": [],
+        "unexpected_columns": [],
+        "additive_optional": [],
+        "reason": "Schema matches data contract."
+      }
+    },
+    "delivery_events": {
+      "file_name": "delivery_events.csv",
+      "sha256": "51b60891a1911d4e3042829f7d39454cfb1ba66873cd32bed0c21310e9b51275",
+      "row_count": 18752,
+      "size_bytes": 1213977,
+      "status": "LANDED",
+      "is_duplicate_delivery": false,
+      "raw_key": "raw/source=delivery_events/ingest_date=2026-12-28/run_id=m1to4_20261228T084033Z_b34762/20261228T084053934898Z_delivery_events.csv",
+      "schema_check": {
+        "source": "delivery_events",
+        "schema_version": "1.0",
+        "compatible": true,
+        "status": "CONFORMANT",
+        "missing_required": [],
+        "unexpected_columns": [],
+        "additive_optional": [],
+        "reason": "Schema matches data contract."
+      }
+    },
+    "customer_master": {
+      "file_name": "customer_master.csv",
+      "sha256": "a1e33890382aeb7e3d5541c5a746d42f4758478a6bb235531bdfe57e46b499c5",
+      "row_count": 2502,
+      "size_bytes": 153718,
+      "status": "LANDED",
+      "is_duplicate_delivery": false,
+      "raw_key": "raw/source=customer_master/ingest_date=2026-12-28/run_id=m1to4_20261228T084033Z_b34762/20261228T084054018527Z_customer_master.csv",
+      "schema_check": {
+        "source": "customer_master",
+        "schema_version": "1.0",
+        "compatible": true,
+        "status": "CONFORMANT",
+        "missing_required": [],
+        "unexpected_columns": [],
+        "additive_optional": [],
+        "reason": "Schema matches data contract."
+      }
+    }
+  }
+}

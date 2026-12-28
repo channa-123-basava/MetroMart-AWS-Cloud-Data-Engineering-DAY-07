@@ -1,0 +1,161 @@
+version: "1.0.0"
+compatibility_mode: "BACKWARD"
+sources:
+  orders:
+    format: "csv"
+    file_name: "orders_batch.csv"
+    schema_version: "1.0"
+    business_key: ["order_id"]
+    required_columns:
+      - order_id
+      - customer_id
+      - product_id
+      - channel
+      - order_timestamp
+      - quantity
+      - unit_price
+      - discount
+      - order_status
+    optional_columns:
+      - promo_code
+      - source_system
+    column_types:
+      order_id: "string"
+      customer_id: "string"
+      product_id: "string"
+      channel: "string"
+      order_timestamp: "timestamp"
+      quantity: "int"
+      unit_price: "float"
+      discount: "float"
+      order_status: "string"
+    allowed_values:
+      channel: ["WEB", "MOBILE_APP", "STORE"]
+      order_status: ["PLACED", "CONFIRMED", "SHIPPED", "DELIVERED", "CANCELLED", "RETURNED"]
+    constraints:
+      quantity_min: 1
+      unit_price_min: 0.0
+      discount_min: 0.0
+      discount_lte_gross: true
+
+  payments:
+    format: "csv"
+    file_name: "payments_batch.csv"
+    schema_version: "1.0"
+    business_key: ["payment_id"]
+    required_columns:
+      - payment_id
+      - order_id
+      - payment_timestamp
+      - payment_amount
+      - payment_status
+      - payment_method
+    optional_columns:
+      - gateway_ref
+    column_types:
+      payment_id: "string"
+      order_id: "string"
+      payment_timestamp: "timestamp"
+      payment_amount: "float"
+      payment_status: "string"
+      payment_method: "string"
+    allowed_values:
+      payment_status: ["SETTLED", "PENDING", "FAILED", "REFUNDED"]
+      payment_method: ["UPI", "CARD", "NETBANKING", "WALLET", "COD"]
+    constraints:
+      payment_amount_min: 0.0
+
+  inventory_events:
+    format: "csv"
+    file_name: "inventory_events.csv"
+    schema_version: "1.0"
+    business_key: ["event_id"]
+    required_columns:
+      - event_id
+      - product_id
+      - event_timestamp
+      - location_id
+      - stock_change
+      - event_type
+    optional_columns:
+      - reason
+    column_types:
+      event_id: "string"
+      product_id: "string"
+      event_timestamp: "timestamp"
+      location_id: "string"
+      stock_change: "int"
+      event_type: "string"
+    allowed_values:
+      event_type: ["RESTOCK", "SALE", "RETURN", "ADJUSTMENT", "DAMAGED"]
+
+  delivery_events:
+    format: "csv"
+    file_name: "delivery_events.csv"
+    schema_version: "1.0"
+    business_key: ["event_id"]
+    required_columns:
+      - event_id
+      - order_id
+      - event_timestamp
+      - delivery_status
+      - location_id
+    optional_columns:
+      - carrier_code
+    column_types:
+      event_id: "string"
+      order_id: "string"
+      event_timestamp: "timestamp"
+      delivery_status: "string"
+      location_id: "string"
+    allowed_values:
+      delivery_status:
+        - CREATED
+        - PICKED_UP
+        - IN_TRANSIT
+        - OUT_FOR_DELIVERY
+        - DELIVERED
+        - DELAYED
+        - FAILED_ATTEMPT
+        - RETURNED_TO_ORIGIN
+
+  customer_master:
+    format: "csv"
+    file_name: "customer_master.csv"
+    schema_version: "1.0"
+    business_key: ["customer_id"]
+    pii_columns: ["email"]
+    required_columns:
+      - customer_id
+      - city
+      - customer_segment
+      - email
+    optional_columns:
+      - loyalty_tier
+    column_types:
+      customer_id: "string"
+      city: "string"
+      customer_segment: "string"
+      email: "email"
+    allowed_values:
+      customer_segment: ["CONSUMER", "PRIME", "CORPORATE", "WHOLESALE"]
+
+  stream_events:
+    format: "ndjson"
+    file_name: "stream_events.json"
+    schema_version: "1.0"
+    business_key: ["event_id"]
+    required_columns:
+      - event_id
+      - event_type
+      - event_time
+      - ingestion_time
+      - payload
+    allowed_values:
+      event_type:
+        - ORDER_CREATED
+        - ORDER_CANCELLED
+        - PAYMENT_CAPTURED
+        - PAYMENT_FAILED
+        - INVENTORY_UPDATED
+        - DELIVERY_UPDATED

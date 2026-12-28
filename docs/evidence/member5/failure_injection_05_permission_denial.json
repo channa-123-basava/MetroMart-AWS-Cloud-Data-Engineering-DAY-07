@@ -1,0 +1,27 @@
+{
+  "test_id": "FI-05",
+  "name": "Permission Denial",
+  "passed": true,
+  "evidence": {
+    "analytics_write_raw": {
+      "allowed": false,
+      "error": "Access denied: role=analytics_readonly action=s3:PutObject key=raw/source=orders/ingest_date=2026-12-27/unauthorized.csv reason=Explicit DENY by bucket policy (DenyAnalyticsRoleWriteToRaw)."
+    },
+    "analytics_delete_raw": {
+      "allowed": false,
+      "error": "Access denied: role=analytics_readonly action=s3:DeleteObject key=raw/source=orders/ingest_date=2026-12-27/sample.csv reason=Explicit DENY by bucket policy (DenyRawDeleteForEveryoneExceptBreakGlass)."
+    },
+    "analytics_write_curated": {
+      "allowed": false,
+      "error": "Access denied: role=analytics_readonly action=s3:PutObject key=curated/orders/order_date=2026-12-27/tamper.parquet reason=Explicit DENY by bucket policy (DenyAnalyticsRoleWriteToRaw)."
+    },
+    "analytics_read_raw": {
+      "allowed": false,
+      "error": "Access denied: role=analytics_readonly action=s3:GetObject key=raw/source=orders/ingest_date=2026-12-27/sample.csv reason=Explicit DENY by IAM role policy 'analytics_readonly' (ExplicitDenyReadRawAndRestrictedPII)."
+    },
+    "analytics_read_curated": {
+      "allowed": true,
+      "error": null
+    }
+  }
+}

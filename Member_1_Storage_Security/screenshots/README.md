@@ -1,0 +1,1 @@
+Keep originals in OneDrive. Before public submission crop out the browser address, signed-in identity, account numbers and unrelated roles. Include bucket zones, versioning, encryption, public block, lifecycle detail, policy and role evidence and simulation results. No screenshot files are staged automatically.

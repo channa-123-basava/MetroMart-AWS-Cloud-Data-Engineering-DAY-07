@@ -1,0 +1,291 @@
+{
+  "run_id": "m1to4_20261228T084033Z_b34762",
+  "engine": "local_pyarrow_pandas",
+  "compression": "snappy",
+  "generated_at": "2026-12-28T08:41:05.885624+00:00",
+  "duration_seconds": 10.8715,
+  "totals": {
+    "input_records": 76059,
+    "accepted_records": 75094,
+    "rejected_records": 189,
+    "duplicate_records": 776,
+    "late_events": 293,
+    "all_reconciled": true
+  },
+  "sources": {
+    "orders": {
+      "source": "orders",
+      "schema_version": "1.0",
+      "input_records": 22000,
+      "accepted_records": 21274,
+      "rejected_records": 176,
+      "duplicate_records": 550,
+      "reconciled": true,
+      "rejection_rate_pct": 0.8,
+      "duplicate_rate_pct": 2.5,
+      "late_event_count": 0,
+      "rejection_reasons": {
+        "INVALID_ORDER_STATUS": 29,
+        "INVALID_UNIT_PRICE": 29,
+        "DISCOUNT_EXCEEDS_GROSS": 29,
+        "INVALID_TIMESTAMP": 30,
+        "INVALID_QUANTITY": 29,
+        "MISSING_MANDATORY_KEY": 30
+      },
+      "affected_partitions": [
+        "order_date=2026-12-01",
+        "order_date=2026-12-02",
+        "order_date=2026-12-03",
+        "order_date=2026-12-04",
+        "order_date=2026-12-05",
+        "order_date=2026-12-06",
+        "order_date=2026-12-07",
+        "order_date=2026-12-08",
+        "order_date=2026-12-09",
+        "order_date=2026-12-10",
+        "order_date=2026-12-11",
+        "order_date=2026-12-12",
+        "order_date=2026-12-13",
+        "order_date=2026-12-14",
+        "order_date=2026-12-15",
+        "order_date=2026-12-16",
+        "order_date=2026-12-17",
+        "order_date=2026-12-18",
+        "order_date=2026-12-19",
+        "order_date=2026-12-20",
+        "order_date=2026-12-21",
+        "order_date=2026-12-22",
+        "order_date=2026-12-23",
+        "order_date=2026-12-24",
+        "order_date=2026-12-25",
+        "order_date=2026-12-26",
+        "order_date=2026-12-27"
+      ],
+      "cross_run_duplicates_removed": 0,
+      "parquet_files_written": 27,
+      "compaction": {
+        "files_before": 27,
+        "files_after": 27
+      }
+    },
+    "payments": {
+      "source": "payments",
+      "schema_version": "1.0",
+      "input_records": 20778,
+      "accepted_records": 20696,
+      "rejected_records": 2,
+      "duplicate_records": 80,
+      "reconciled": true,
+      "rejection_rate_pct": 0.0096,
+      "duplicate_rate_pct": 0.385,
+      "late_event_count": 0,
+      "rejection_reasons": {
+        "MISSING_MANDATORY_KEY": 1,
+        "INVALID_PAYMENT_AMOUNT": 1
+      },
+      "affected_partitions": [
+        "payment_date=2026-12-01",
+        "payment_date=2026-12-02",
+        "payment_date=2026-12-03",
+        "payment_date=2026-12-04",
+        "payment_date=2026-12-05",
+        "payment_date=2026-12-06",
+        "payment_date=2026-12-07",
+        "payment_date=2026-12-08",
+        "payment_date=2026-12-09",
+        "payment_date=2026-12-10",
+        "payment_date=2026-12-11",
+        "payment_date=2026-12-12",
+        "payment_date=2026-12-13",
+        "payment_date=2026-12-14",
+        "payment_date=2026-12-15",
+        "payment_date=2026-12-16",
+        "payment_date=2026-12-17",
+        "payment_date=2026-12-18",
+        "payment_date=2026-12-19",
+        "payment_date=2026-12-20",
+        "payment_date=2026-12-21",
+        "payment_date=2026-12-22",
+        "payment_date=2026-12-23",
+        "payment_date=2026-12-24",
+        "payment_date=2026-12-25",
+        "payment_date=2026-12-26",
+        "payment_date=2026-12-27",
+        "payment_date=2026-12-28"
+      ],
+      "cross_run_duplicates_removed": 0,
+      "parquet_files_written": 28,
+      "compaction": {
+        "files_before": 28,
+        "files_after": 28
+      }
+    },
+    "inventory_events": {
+      "source": "inventory_events",
+      "schema_version": "1.0",
+      "input_records": 6027,
+      "accepted_records": 6000,
+      "rejected_records": 2,
+      "duplicate_records": 25,
+      "reconciled": true,
+      "rejection_rate_pct": 0.0332,
+      "duplicate_rate_pct": 0.4148,
+      "late_event_count": 0,
+      "rejection_reasons": {
+        "MISSING_MANDATORY_KEY": 1,
+        "INVALID_EVENT_TYPE": 1
+      },
+      "affected_partitions": [
+        "event_date=2026-12-01",
+        "event_date=2026-12-02",
+        "event_date=2026-12-03",
+        "event_date=2026-12-04",
+        "event_date=2026-12-05",
+        "event_date=2026-12-06",
+        "event_date=2026-12-07",
+        "event_date=2026-12-08",
+        "event_date=2026-12-09",
+        "event_date=2026-12-10",
+        "event_date=2026-12-11",
+        "event_date=2026-12-12",
+        "event_date=2026-12-13",
+        "event_date=2026-12-14",
+        "event_date=2026-12-15",
+        "event_date=2026-12-16",
+        "event_date=2026-12-17",
+        "event_date=2026-12-18",
+        "event_date=2026-12-19",
+        "event_date=2026-12-20",
+        "event_date=2026-12-21",
+        "event_date=2026-12-22",
+        "event_date=2026-12-23",
+        "event_date=2026-12-24",
+        "event_date=2026-12-25",
+        "event_date=2026-12-26",
+        "event_date=2026-12-27"
+      ],
+      "cross_run_duplicates_removed": 0,
+      "parquet_files_written": 27,
+      "compaction": {
+        "files_before": 27,
+        "files_after": 27
+      }
+    },
+    "delivery_events": {
+      "source": "delivery_events",
+      "schema_version": "1.0",
+      "input_records": 18752,
+      "accepted_records": 18721,
+      "rejected_records": 1,
+      "duplicate_records": 30,
+      "reconciled": true,
+      "rejection_rate_pct": 0.0053,
+      "duplicate_rate_pct": 0.16,
+      "late_event_count": 0,
+      "rejection_reasons": {
+        "INVALID_TIMESTAMP": 1
+      },
+      "affected_partitions": [
+        "event_date=2026-12-01",
+        "event_date=2026-12-02",
+        "event_date=2026-12-03",
+        "event_date=2026-12-04",
+        "event_date=2026-12-05",
+        "event_date=2026-12-06",
+        "event_date=2026-12-07",
+        "event_date=2026-12-08",
+        "event_date=2026-12-09",
+        "event_date=2026-12-10",
+        "event_date=2026-12-11",
+        "event_date=2026-12-12",
+        "event_date=2026-12-13",
+        "event_date=2026-12-14",
+        "event_date=2026-12-15",
+        "event_date=2026-12-16",
+        "event_date=2026-12-17",
+        "event_date=2026-12-18",
+        "event_date=2026-12-19",
+        "event_date=2026-12-20",
+        "event_date=2026-12-21",
+        "event_date=2026-12-22",
+        "event_date=2026-12-23",
+        "event_date=2026-12-24",
+        "event_date=2026-12-25",
+        "event_date=2026-12-26",
+        "event_date=2026-12-27",
+        "event_date=2026-12-28"
+      ],
+      "cross_run_duplicates_removed": 0,
+      "parquet_files_written": 28,
+      "compaction": {
+        "files_before": 28,
+        "files_after": 28
+      }
+    },
+    "customer_master": {
+      "source": "customer_master",
+      "schema_version": "1.0",
+      "input_records": 2502,
+      "accepted_records": 2500,
+      "rejected_records": 1,
+      "duplicate_records": 1,
+      "reconciled": true,
+      "rejection_rate_pct": 0.04,
+      "duplicate_rate_pct": 0.04,
+      "late_event_count": 0,
+      "rejection_reasons": {
+        "MISSING_MANDATORY_KEY": 1
+      },
+      "affected_partitions": [
+        "ALL"
+      ],
+      "cross_run_duplicates_removed": 0,
+      "parquet_files_written": 1,
+      "compaction": {
+        "files_before": 1,
+        "files_after": 1
+      }
+    },
+    "stream_events": {
+      "source": "stream_events",
+      "schema_version": "1.0",
+      "input_records": 6000,
+      "accepted_records": 5903,
+      "rejected_records": 7,
+      "duplicate_records": 90,
+      "reconciled": true,
+      "rejection_rate_pct": 0.1167,
+      "duplicate_rate_pct": 1.5,
+      "late_event_count": 293,
+      "rejection_reasons": {
+        "INGESTION_QUARANTINE": 7
+      },
+      "affected_partitions": [
+        "event_date=2026-12-17",
+        "event_date=2026-12-18",
+        "event_date=2026-12-19",
+        "event_date=2026-12-20",
+        "event_date=2026-12-21",
+        "event_date=2026-12-22",
+        "event_date=2026-12-23",
+        "event_date=2026-12-24",
+        "event_date=2026-12-25",
+        "event_date=2026-12-26",
+        "event_date=2026-12-27"
+      ],
+      "cross_run_duplicates_removed": 0,
+      "parquet_files_written": 11,
+      "compaction": {
+        "files_before": 11,
+        "files_after": 11
+      }
+    }
+  },
+  "watermarks": {
+    "stream_events": "2026-12-27T23:57:20+00:00",
+    "orders": "2026-12-27T23:59:00+00:00",
+    "payments": "2026-12-28T03:33:41+00:00",
+    "inventory_events": "2026-12-27T23:53:46+00:00",
+    "delivery_events": "2026-12-28T05:58:25+00:00"
+  }
+}

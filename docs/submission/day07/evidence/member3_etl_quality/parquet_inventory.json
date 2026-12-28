@@ -1,0 +1,66 @@
+{
+  "orders": {
+    "status": "REGISTERED",
+    "partition_keys": [
+      "order_date"
+    ],
+    "partition_count": 27,
+    "parquet_files": 27,
+    "row_count": 21274,
+    "total_bytes": 1655309,
+    "pii_plaintext_email_exposed": false
+  },
+  "payments": {
+    "status": "REGISTERED",
+    "partition_keys": [
+      "payment_date"
+    ],
+    "partition_count": 28,
+    "parquet_files": 28,
+    "row_count": 20696,
+    "total_bytes": 1189608,
+    "pii_plaintext_email_exposed": false
+  },
+  "inventory_events": {
+    "status": "REGISTERED",
+    "partition_keys": [
+      "event_date"
+    ],
+    "partition_count": 27,
+    "parquet_files": 27,
+    "row_count": 6000,
+    "total_bytes": 404716,
+    "pii_plaintext_email_exposed": false
+  },
+  "delivery_events": {
+    "status": "REGISTERED",
+    "partition_keys": [
+      "event_date"
+    ],
+    "partition_count": 28,
+    "parquet_files": 28,
+    "row_count": 18721,
+    "total_bytes": 922506,
+    "pii_plaintext_email_exposed": false
+  },
+  "stream_events": {
+    "status": "REGISTERED",
+    "partition_keys": [
+      "event_date"
+    ],
+    "partition_count": 11,
+    "parquet_files": 11,
+    "row_count": 5903,
+    "total_bytes": 510529,
+    "pii_plaintext_email_exposed": false
+  },
+  "customer_master": {
+    "status": "REGISTERED",
+    "partition_keys": [],
+    "partition_count": 0,
+    "parquet_files": 1,
+    "row_count": 2500,
+    "total_bytes": 236697,
+    "pii_plaintext_email_exposed": false
+  }
+}

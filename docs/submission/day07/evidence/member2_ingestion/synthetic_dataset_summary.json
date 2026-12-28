@@ -1,0 +1,21 @@
+{
+  "output_dir": "C:\\Users\\khamu\\OneDrive\\Desktop\\MetroMart-AWS-Cloud-Data-Engineering-DAY-07\\incoming_data",
+  "seed": 42,
+  "include_imperfections": true,
+  "row_counts": {
+    "orders_batch.csv": 22000,
+    "payments_batch.csv": 20778,
+    "inventory_events.csv": 6027,
+    "delivery_events.csv": 18752,
+    "customer_master.csv": 2502,
+    "stream_events.json": 6000
+  },
+  "files": {
+    "orders": "C:\\Users\\khamu\\OneDrive\\Desktop\\MetroMart-AWS-Cloud-Data-Engineering-DAY-07\\incoming_data\\orders_batch.csv",
+    "payments": "C:\\Users\\khamu\\OneDrive\\Desktop\\MetroMart-AWS-Cloud-Data-Engineering-DAY-07\\incoming_data\\payments_batch.csv",
+    "inventory_events": "C:\\Users\\khamu\\OneDrive\\Desktop\\MetroMart-AWS-Cloud-Data-Engineering-DAY-07\\incoming_data\\inventory_events.csv",
+    "delivery_events": "C:\\Users\\khamu\\OneDrive\\Desktop\\MetroMart-AWS-Cloud-Data-Engineering-DAY-07\\incoming_data\\delivery_events.csv",
+    "customer_master": "C:\\Users\\khamu\\OneDrive\\Desktop\\MetroMart-AWS-Cloud-Data-Engineering-DAY-07\\incoming_data\\customer_master.csv",
+    "stream_events": "C:\\Users\\khamu\\OneDrive\\Desktop\\MetroMart-AWS-Cloud-Data-Engineering-DAY-07\\incoming_data\\stream_events.json"
+  }
+}

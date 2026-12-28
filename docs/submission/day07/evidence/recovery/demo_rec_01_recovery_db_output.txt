@@ -1,0 +1,109 @@
+=== LOCAL SIMULATION: SQLite Run Tracker Live Output (data_lake/metadata/pipeline_runs.db) ===
+
+--- pipeline_runs ---
+[
+  {
+    "run_id": "demo_rec_01",
+    "overall_status": "RECOVERED_SUCCEEDED",
+    "is_resumed": 1,
+    "runtime_seconds": 10.4618,
+    "input_count": 76059,
+    "accepted_count": 75094,
+    "rejected_count": 189,
+    "duplicate_count": 776,
+    "retry_count": 0,
+    "failed_stage": null
+  }
+]
+
+--- stage_executions ---
+[
+  {
+    "run_id": "demo_rec_01",
+    "stage_name": "preflight_validation",
+    "status": "SUCCEEDED",
+    "attempts": 1,
+    "runtime_seconds": 9.4512,
+    "error_category": null
+  },
+  {
+    "run_id": "demo_rec_01",
+    "stage_name": "batch_ingestion",
+    "status": "SUCCEEDED",
+    "attempts": 1,
+    "runtime_seconds": 0.3713,
+    "error_category": null
+  },
+  {
+    "run_id": "demo_rec_01",
+    "stage_name": "stream_ingestion",
+    "status": "SUCCEEDED",
+    "attempts": 1,
+    "runtime_seconds": 0.3599,
+    "error_category": null
+  },
+  {
+    "run_id": "demo_rec_01",
+    "stage_name": "verify_raw_s3",
+    "status": "SUCCEEDED",
+    "attempts": 1,
+    "runtime_seconds": 0.0048,
+    "error_category": null
+  },
+  {
+    "run_id": "demo_rec_01",
+    "stage_name": "etl_transform",
+    "status": "SUCCEEDED",
+    "attempts": 1,
+    "runtime_seconds": 3.672,
+    "error_category": null
+  },
+  {
+    "run_id": "demo_rec_01",
+    "stage_name": "data_quality_gate",
+    "status": "SUCCEEDED",
+    "attempts": 1,
+    "runtime_seconds": 2.8129,
+    "error_category": null
+  },
+  {
+    "run_id": "demo_rec_01",
+    "stage_name": "glue_catalog",
+    "status": "SUCCEEDED",
+    "attempts": 1,
+    "runtime_seconds": 0.2659,
+    "error_category": null
+  },
+  {
+    "run_id": "demo_rec_01",
+    "stage_name": "athena_queries",
+    "status": "SUCCEEDED",
+    "attempts": 1,
+    "runtime_seconds": 1.4645,
+    "error_category": null
+  },
+  {
+    "run_id": "demo_rec_01",
+    "stage_name": "analytics_validation",
+    "status": "SUCCEEDED",
+    "attempts": 1,
+    "runtime_seconds": 0.0012,
+    "error_category": null
+  },
+  {
+    "run_id": "demo_rec_01",
+    "stage_name": "record_metrics",
+    "status": "SUCCEEDED",
+    "attempts": 1,
+    "runtime_seconds": 0.0282,
+    "error_category": null
+  },
+  {
+    "run_id": "demo_rec_01",
+    "stage_name": "final_report",
+    "status": "SUCCEEDED",
+    "attempts": 1,
+    "runtime_seconds": 2.1395,
+    "error_category": null
+  }
+]

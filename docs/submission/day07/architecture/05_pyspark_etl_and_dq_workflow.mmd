@@ -1,0 +1,10 @@
+%% Diagram 05: PySpark / Local ETL & Data Quality Workflow (Member 3)
+flowchart LR
+    A["Read LANDED Files\n(raw/ + staging)"] --> B["Standardise Channels,\nStatuses & Mixed TS"]
+    B --> C["Validate Keys, qty>0,\nprice>=0, disc<=gross"]
+    C --> D{"Passes DQ?"}
+    D -- "NO" --> Q["Quarantine Rejected\n(189 rows)"]
+    D -- "YES" --> E["gross/net math +\nStrip/Mask/Hash Email"]
+    E --> F["Deterministic Dedup\nWinner Rules (776 dups)"]
+    F --> G["Atomic Partition Upsert\n122 Snappy Parquet"]
+    G --> H["dq_report.json\n76,059=75,094+189+776"]

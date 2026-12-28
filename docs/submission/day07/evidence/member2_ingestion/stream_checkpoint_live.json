@@ -1,0 +1,10 @@
+{
+  "shard_id": "shardId-000000000000",
+  "last_sequence_number": 6000,
+  "file_offsets": {
+    "2d53646f5c05dff602f8fb1acbe4ccbceb9fe0d4e0a3ab3a97cd3c2938978855": 6000
+  },
+  "last_run_id": "demo_rec_01",
+  "last_watermark": "2026-12-27T23:57:20+00:00",
+  "updated_at": "2026-12-28T09:00:34.481192+00:00"
+}

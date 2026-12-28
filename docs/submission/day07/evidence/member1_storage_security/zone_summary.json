@@ -1,0 +1,26 @@
+{
+  "raw": {
+    "file_count": 6,
+    "total_bytes": 6422570
+  },
+  "quarantine": {
+    "file_count": 17,
+    "total_bytes": 75335
+  },
+  "curated": {
+    "file_count": 122,
+    "total_bytes": 4919365
+  },
+  "metadata": {
+    "file_count": 6,
+    "total_bytes": 5109178
+  },
+  "checkpoints": {
+    "file_count": 1,
+    "total_bytes": 334
+  },
+  "analytics": {
+    "file_count": 14,
+    "total_bytes": 290359
+  }
+}

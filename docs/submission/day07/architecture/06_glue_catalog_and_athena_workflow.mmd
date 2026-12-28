@@ -1,0 +1,8 @@
+%% Diagram 06: Glue Data Catalog, Athena SQL & Monitoring Workflow (Member 4)
+flowchart LR
+    A["Curated Snappy Parquet\n(122 files, 6 datasets)"] --> B["Glue Data Catalog\n6/6 REGISTERED"]
+    B --> C["Athena / DuckDB View\n(email excluded!)"]
+    C --> D["7 SQL Queries\nQ1-Q6 + Q7 5-min window"]
+    C --> E["Cost Check (Ext C)\n95.77% scan reduction"]
+    D --> F["CloudWatch 4 Alarms\n0 / 4 Firing"]
+    F --> G["dashboard.html, CSVs,\nanalytics_report.md, PNGs"]

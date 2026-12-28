@@ -1,0 +1,2 @@
+{'allowed': False, 'role': 'analytics_readonly', 'action': 's3:PutObject', 'object_key': 'raw/test.csv', 'matched_statement': 'DenyAnalyticsRoleWriteToRaw', 'reason': 'Explicit DENY by bucket policy (DenyAnalyticsRoleWriteToRaw).'}
+{'allowed': True, 'role': 'analytics_readonly', 'action': 's3:GetObject', 'object_key': 'curated/test.csv', 'matched_statement': 'AllowReadCuratedOnly', 'reason': "ALLOWED by IAM role policy 'analytics_readonly' (AllowReadCuratedOnly)."}
